@@ -28,7 +28,7 @@ function replaceDraft(next){
  if(!checkpoint())return;
  cfg=next.cfg.slice();meta=next.meta?{...next.meta}:fresh();
  meta.template??=STAR;undo=[];blockUndo=[];activate();refresh();historyList();tab('rules');
- notify('已打开「'+meta.title+'」，原草稿已留在版本中');
+ notify('已打开「'+meta.title+'」，原草稿已留在版本中');return true;
 }
 function importText(raw){
  try{replaceDraft(parseProject(raw))}

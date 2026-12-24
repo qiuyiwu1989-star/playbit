@@ -1,0 +1,47 @@
+#hubOpen{background:#efebff;color:#593ac0;border-color:#dfd6fc}
+#hub{width:min(1040px,96vw);padding:0;background:#f7f7fc;max-height:94vh;overflow-anchor:none;overscroll-behavior:contain}
+#hub [hidden]{display:none!important}
+#hub button,#hub a{font-size:14px;line-height:1.4;padding:9px 14px}
+#hub a{background:#eee9ff;color:#5133b8;border-radius:10px;text-decoration:none;font-weight:600}
+.hubBar,.hubTabs,.hubLine,.hubActions,#hubTitle{display:flex;align-items:center;gap:9px}
+.hubBar,.hubLine{justify-content:space-between}
+.hubBar{padding:15px 3%;background:white;position:sticky;top:0;border-bottom:1px solid var(--edge);z-index:1}
+#hubTitle{font-size:20px;letter-spacing:-.4px}#hubTitle span{font-size:15px;color:#68667f;font-weight:500}
+#hubTitle i{width:24px;height:24px;background:var(--accent);clip-path:polygon(0 0,80% 0,80% 20%,100% 20%,100% 65%,80% 65%,80% 82%,42% 82%,42% 100%,0 100%,0 0,42% 32%,42% 53%,68% 53%,68% 32%,42% 32%)}
+.hubTabs{gap:4px;background:#f4f4f9;border-radius:12px;padding:4px}
+#hub .hubTabs button{background:transparent;border:none;color:var(--muted)}
+#hub .hubTabs [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 2px 5px #2f285e17}
+#hub .close{font-size:24px;padding:6px}
+.hubBody{padding:18px 3% 20px}
+#hub p,#hub ol,.hubActions span,.hubLine span{color:#62617a;line-height:1.65;font-size:14px}
+#hub ol{padding-left:20px}#hub li{margin:6px 0}
+#hub h2,#hub h3,#hub p{overflow-wrap:anywhere}
+#hub h2,#hub h3{margin:0;line-height:1.4}#hub h3{font-size:17px}#hub p{margin:8px 0 14px}
+.hubHero{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;background:radial-gradient(#f7f0ff16 1px,transparent 1.5px) 0 0/14px 14px,linear-gradient(115deg,#272148 12%,#493197 93%);padding:19px 4%;border-radius:18px;color:white;align-items:center}
+#hub .hubHero h2{font-size:28px;margin:6px 0}#hub .hubHero p{color:#eeecff}#hub .hubHero small{color:#bfb3ff;font:bold 13px monospace;letter-spacing:1px}
+#hub canvas{width:100%;image-rendering:pixelated;border-radius:10px;display:block}
+#hub #hubCover{outline:6px solid #aca0ed44;box-shadow:0 10px 30px #19133766}
+#hub #resume{background:#ffae71;color:#3c2131;border-color:#ffae71}#hub #quickPlay{background:#ffffff1c;color:white;border-color:#ffffff44}
+.hubLine{margin-bottom:14px}#lab .hubLine{margin-top:16px}.hubLine span{font-size:13px}
+.hubGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hubTile,.hubColumns,#teacher{padding:15px;background:white;border:1px solid #e2e1ee;border-radius:14px}
+.hubTile{display:flex;flex-direction:column;align-items:flex-start}
+.hubTile small{font:bold 13px monospace;color:#6c53c7;margin-bottom:8px}
+#hub .hubTile p{flex:1;font-size:13px}
+.hubTile.done{background:#f1fbf7;border-color:#baeadb}.hubTile.done small{color:#176951}
+.hubActions{flex-wrap:wrap}#hub .hubTile button{padding:7px 11px;font-size:13px}
+#hub .hubTile canvas{margin-bottom:14px}
+#hub .hubTip{margin:12px 0}#teacher summary{cursor:pointer;font-weight:600}
+#hub label{display:block;font-weight:600}
+#hub input:not([type=checkbox]),#hub select{border:1px solid #d2d2e2;border-radius:9px;background:white;padding:10px;color:var(--ink);width:100%;margin:8px 0 14px}
+#hub #rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px}
+.hubColumns{display:grid;grid-template-columns:32% 1fr;gap:6%;margin:14px 0 20px;padding:3%}
+#hub .hubColumns h3{margin-top:14px}#hub .hubCheck{margin:18px 0}
+#webPlayer{width:100%;height:min(59vh,650px);border:none;border-radius:14px;display:block;margin-bottom:14px;background:#100f21}
+#hubNotice:not(:empty){background:#fff0d8;color:#783900;padding:12px;border-radius:10px;margin-bottom:12px}
+#moreWorks{margin:16px 0 0}
+@media(max-width:1160px){nav #device,nav .sub,nav .divider{display:none}}
+@media(max-width:780px){.hubGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hubHero{grid-template-columns:1fr 35%}.hubBar{flex-wrap:wrap}.hubTabs{order:3;width:100%}.hubTabs button{flex:1}#hub .hubTabs button{padding:8px 3px}}
+@media(max-width:540px){nav{height:auto;padding:10px;flex-wrap:wrap}nav .right{width:100%;justify-content:space-between;flex-wrap:wrap}nav .right button{padding:8px 6px}.hubColumns,.hubGrid,.hubHero{grid-template-columns:minmax(0,1fr);gap:10px}#hub #hubCover{display:none}#hub .hubHero h2{font-size:22px}.hubBody{padding:12px 4%}.hubTile{padding:14px}.hubBar{position:static}}
+
+#hub #clearClass{white-space:normal}

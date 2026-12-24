@@ -1,0 +1,53 @@
+<dialog id="hub" aria-labelledby="hubTitle">
+ <div class="hubBar">
+  <strong id="hubTitle"><i></i>PlayBit <span>创作中心</span></strong>
+  <div class="hubTabs"><button data-hub="lab">挑战课</button><button data-hub="shelf">作品架</button><button data-hub="web">分享网页</button></div>
+  <button class="close plain" aria-label="回到编辑器">×</button>
+ </div>
+ <div class="hubBody">
+  <div id="hubNotice" role="status"></div>
+  <section id="lab">
+   <div class="hubHero">
+    <div><small id="hubLabel"></small><h2 id="hubName"></h2><p id="hubHelp"></p>
+    <div class="hubActions"><button id="resume">继续编辑 →</button><button id="quickPlay">▶ 试玩</button></div></div>
+    <canvas width="240" height="160" id="hubCover" aria-label="当前游戏实景"></canvas>
+   </div>
+   <div class="hubLine"><h2>六节游戏设计课</h2><span id="labTotal"></span></div>
+   <div class="hubGrid" id="quests"></div>
+   <p class="hubTip">每课 45 分钟。新任务会保留原稿。完成后回到「创作中心」核对，再向同桌解释自己的设计。进度只保存在本机。</p>
+   <details id="teacher"><summary>教师观察表 · 当前工程</summary>
+    <p>热身 5 分钟 · 动手 20 分钟 · 同桌测试 10 分钟 · 讲解 10 分钟。按实际表现记录，可多次修改。</p>
+    <div id="rubric"></div>
+    <div class="hubActions"><button id="record">保存观察</button><button id="report">导出本机记录</button><button id="clearClass">清空课堂记录</button></div>
+   </details>
+  </section>
+  <section id="shelf" hidden>
+   <div class="hubLine"><h2>本机作品架</h2><button id="keep" class="primary">收录当前版本</button></div>
+   <p class="hubTip">把屏幕交给同桌，点「试玩」收集一条建议。点「接着改」后保存新版，旧版和建议会留在这里。</p>
+   <div id="works" class="hubGrid"></div>
+   <button id="moreWorks">显示更多版本</button>
+  </section>
+  <section id="web" hidden>
+   <div class="hubLine"><h2>把游戏做成网页</h2><span>仅导出到本机</span></div>
+   <div class="hubColumns">
+    <div><canvas width="240" height="160" id="webCover"></canvas><h3 id="webTitle"></h3><p id="webHelp"></p></div>
+    <div><label for="intro">一句话介绍你的设计</label><input id="intro" maxlength="120" placeholder="例如，连续接到第三颗星就能得双倍分">
+     <p>网页会展示标题、简介、游戏和操作提示。不要写真实姓名、学校或联系方式。工程编号、课堂记录和同桌建议不会导出。</p>
+     <label class="hubCheck"><input type="checkbox" id="reviewed">我检查过文字和画面，确认可以分享</label>
+     <div class="hubActions"><button id="webTest">预览网页</button><button id="webOut" class="primary" disabled>导出 index.html</button></div>
+    </div>
+   </div>
+   <h3>放到超能同学</h3>
+   <ol><li>用浏览器打开导出的文件，试一局。需要保留可编辑的版本时，单独「保存工程」。</li>
+    <li>请老师或家长检查作品和授权。将网页放到获准使用的静态站点，获得可访问的 HTTPS 链接。源站公开后，别人可以绕过社区直接访问。</li>
+    <li>打开超能同学，选「导入已有网站」粘贴链接。先检查私密草稿，再按社区流程决定是否公开。</li></ol>
+   <div class="hubActions"><a id="community" href="https://tongxue.chaoneng.net/create" target="_blank" rel="noopener noreferrer">打开超能同学 ↗</a><span>需要联网 · 不会自动提交作品</span></div>
+  </section>
+  <section id="trial" hidden>
+   <div class="hubLine"><h2>试玩室</h2><button id="backHub">← 返回</button></div>
+   <iframe id="webPlayer" title="独立游戏试玩" sandbox="allow-scripts"></iframe>
+   <div id="feedbackForm"><label for="advice">同桌建议 · 只保存在这个版本下</label><input id="advice" maxlength="100" placeholder="我在第几步卡住了？可以怎样改？请勿填写个人信息。">
+    <button id="saveAdvice" class="primary">保存建议</button></div>
+  </section>
+ </div>
+</dialog>

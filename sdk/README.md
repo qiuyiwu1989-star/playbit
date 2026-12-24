@@ -72,3 +72,11 @@ node sdk/cli.cjs sd shade.json test-card
 配置为 318 字节。前 125 字节含参数和站姿，接下来 16 字节为积木，未用位置补零。偏移 141 开始是 60 个图块，偏移 201 开始是 117 个第二帧像素。没有使用积木时 blocks 为空数组。
 
 `node sdk/cli.cjs native level.json level.h` 可生成供 ESP-IDF 工程编译的资源数组。生成 GBA 或原生资源时会拒绝空白角色帧和被墙隔断的目标。校验只检查地图连通性，不预测尖刺伤害。详见[原生原型说明](../firmware/README.md)。
+
+## 导出独立网页
+
+~~~sh
+node sdk/cli.cjs web examples/晶洞探险.playbit.json index.html
+~~~
+
+使用固定模板编译出的 WebAssembly 与校验后的参数。不含工程编号、历史和课堂观察记录。脚本拒绝覆盖已有文件。展示前请人工检查图案和标题。详见 [PlayBit Lab](../docs/lab.md)。

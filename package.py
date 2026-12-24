@@ -1,4 +1,7 @@
 """Assemble the browser, examples and SDK from a completed build."""
+from base64 import b64encode
+from struct import pack
+from zlib import compress, crc32
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
@@ -12,15 +15,49 @@ files = [
     'studio/src/preview.wasm', 'studio/src/template.gba',
     'studio/src/maze.wasm', 'studio/src/maze.gba',
     'studio/src/bridge.wasm', 'studio/src/bridge.gba',
-    'sdk/cli.cjs', 'sdk/playbit.js', 'sdk/README.md', 'sdk/bridge.h', 'sdk/blocks.h',
+    'sdk/cli.cjs', 'sdk/web.js', 'docs/lab.md', 'sdk/playbit.js', 'sdk/README.md', 'sdk/bridge.h', 'sdk/blocks.h',
 ]
 examples = ['playcard/三连星.playbit.json', 'examples/消失的桥.playbit.json',
             'examples/见光搭桥.playbit.json', 'examples/单词桥.playbit.json',
             'examples/星光冲刺.playbit.json', 'examples/疾风信使.playbit.json',
             'examples/晶洞探险.playbit.json']
-intro = """PlayBit Studio 0.6.0 · 离线体验包
+def cover(example):
+    data = run(['node','studio/cover.cjs',example],cwd=root,capture_output=True,check=True).stdout
+    assert len(data)==240*160*4
+    def chunk(tag, content):
+        return pack('>I',len(content))+tag+content+pack('>I',crc32(tag+content))
+    rows = b''.join(b'\0'+data[i:i+960] for i in range(0,len(data),960))
+    png = b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',pack('>IIBBBBB',240,160,8,6,0,0,0))
+    return b64encode(png+chunk(b'IDAT',compress(rows))+chunk(b'IEND',b'')).decode()
 
-先完整解压，用电脑浏览器打开 studio/GameBox.html。无需网络、账号或开发环境。
+def portal(pictures, studio):
+    page=(root/'studio/src/start.html').read_text()
+    games=[]
+    for name,hint in [
+        ('三连星','第三颗星能得多少分？'),('消失的桥','按 B 遮光，再向右走。'),
+        ('单词桥','选对英文，给信使搭桥。'),('晶洞探险','找一条绕过尖刺的路线。'),
+        ('星光冲刺','看看积木怎样改变接球。'),('疾风信使','观察桥出现时的变化。'),
+        ('见光搭桥','对照遮光版，找出相反的条件。')]:
+        href=('web/' if studio else '')+name+'/index.html'
+        games.append(f'<article><a href="{href}"><img alt="" src="data:image/png;base64,{pictures[name]}"><h3><span>试玩 →</span>{name}</h3><p>{hint}</p></a></article>')
+    values = {
+        'TITLE':'玩一局，改成你的游戏。' if studio else '选一个游戏，试试你的猜想。',
+        'LEAD':'六节创作课，从改一个数字到做出同学能玩的新版。' if studio else '从三种玩法出发，发现一条规则能改变什么。',
+        'NAV':'<a href="playcard/双区写卡演示.html">虚拟卡实验</a><a href="web/index.html">作品展 →</a>' if studio else '<small>PLAYBIT / 作品展</small>',
+        'ACTIONS':'<a href="studio/GameBox.html#lab">进入创作中心 →</a><a href="studio/GameBox.html">直接编辑</a>' if studio else '',
+        'GAMES':''.join(games)
+    }
+    for key,value in values.items():
+        page=page.replace('@@'+key+'@@',value)
+    assert '@@' not in page
+    return page
+
+intro = """PlayBit Studio 0.7.0 · 离线体验包
+
+先完整解压，用浏览器打开 index.html。无需网络、账号或开发环境。
+
+进入「创作中心」选挑战课，在作品架请同桌试玩，再到「分享网页」导出 index.html。
+web/index.html 是独立作品展，web 内七个子目录各自可单独展示。上课与部署详见 docs/lab.md。
 
 在「游戏库」选《晶洞探险》，先试「演示通关」，再点「空白」画地图，到「画面」编辑两个走路姿势。
 方向键移动，按住 X 冲刺，收齐水晶后进入出口。详见 docs/cavern.md。
@@ -46,7 +83,17 @@ games 下的自制游戏可用于兼容的 GBA 运行环境。使用读卡器前
 with TemporaryDirectory() as tmp, ZipFile(root/'PlayBit-offline.zip','w',ZIP_DEFLATED) as bundle:
     for name in files + examples[1:]:
         bundle.write(root/name, name)
+    pictures = {}
     for example in examples:
+        name=Path(example).name.split('.')[0]
+        pictures[name]=cover(example)
+        webpage=Path(tmp)/(name+'.html')
+        run(['node','sdk/cli.cjs','web',example,str(webpage)],cwd=root,check=True)
+        # Project revisions may keep the original title. Give each exhibit its own label.
+        html=webpage.read_text()
+        if name=='见光搭桥':
+            html=html.replace('消失的桥',name)
+        bundle.writestr('web/'+name+'/index.html',html)
         folder = Path(tmp)/Path(example).stem
         (folder/'roms/gba').mkdir(parents=True)
         run(['node','sdk/cli.cjs','sd',example,str(folder)],cwd=root,check=True)
@@ -55,3 +102,5 @@ with TemporaryDirectory() as tmp, ZipFile(root/'PlayBit-offline.zip','w',ZIP_DEF
         intro += game.name + '  ' + Path(example).name.split('.')[0] + '\n'
     intro += '\n项目与源码 https://github.com/qiuyiwu1989-star/playbit\n详见 LICENSE 和 NOTICE。\n'
     bundle.writestr('先读我.txt',intro)
+    bundle.writestr('index.html',portal(pictures,True))
+    bundle.writestr('web/index.html',portal(pictures,False))

@@ -8,6 +8,7 @@ node sdk/cli.cjs check IN.json [MORE.json ...]
 node sdk/cli.cjs card IN.json OUT.pbc
 node sdk/cli.cjs extract IN.pbc OUT.json
 node sdk/cli.cjs build IN.json OUT.gba
+node sdk/cli.cjs web IN.json OUT.html
 node sdk/cli.cjs native IN.json OUT.h
 node sdk/cli.cjs sd IN.json CARD_ROOT`;
 function load(romName,wasmName,marker){
@@ -77,6 +78,10 @@ function run([cmd,input,out,...args]){
   const card=PlayCard.blank();
   PlayCard.save(card,Buffer.from(JSON.stringify(encode(meta,cfg))),{provision:true});
   return output(out,card);
+ }
+ if(cmd==='web'){
+  const license=['NOTICE','LICENSE'].map(name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8')).join('\n');
+  return output(out,require('./web.js')(sdk,encode(meta,cfg),'',license));
  }
  if(cmd==='native'){
   ensure(meta.template===sdk.MAZE,'原生目标目前支持晶洞探险');
