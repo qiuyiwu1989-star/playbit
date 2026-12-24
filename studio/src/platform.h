@@ -1,11 +1,18 @@
 #ifdef PREVIEW
+#ifndef PB_NATIVE
 static u32 rgba[240*160];
+#endif
 static int last;
 u8 *settings(void){return config;}
 int state(void){return mode;}
 void begin(void){
- seed=723;record=frames=clock=last=0;mode=INTRO;scene();buf=screen;
+ seed=723;record=frames=clock=last=0;mode=INTRO;scene();
+#ifdef PB_TILED
+ bake_map();
+#endif
+ buf=screen;
 }
+#ifndef PB_NATIVE
 u32* frame(int keys){
  tick(keys,keys&~last);last=keys;frames=(frames+1)&65535;
  render(keys);
@@ -15,10 +22,14 @@ u32* frame(int keys){
  }
  return rgba;
 }
+#endif
 #else
 int main(void){
- for(int i=0;i<PROGRAM_END;i++)config[i]=preset.data[i];
+ for(int i=0;i<PB_SIZE;i++)config[i]=preset.data[i];
  DISP=0x80;seed=723;record=frames=clock=0;mode=INTRO;scene();
+#ifdef PB_TILED
+ bake_map();
+#endif
  int page=0,last=0;
  for(;;){
   int keys=(~KEYS)&0x3ff;

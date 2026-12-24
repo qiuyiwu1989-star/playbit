@@ -2,12 +2,13 @@
 // Use only templates from this build. A project cannot supply executable code.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const PlayCard=require('../playcard/card.js'),createPlayBit=require('./playbit.js');
-const usage=`node sdk/cli.cjs new star|bridge|quiz OUT.json
+const usage=`node sdk/cli.cjs new star|bridge|quiz|maze OUT.json
 node sdk/cli.cjs set IN.json OUT.json rule=value ...
 node sdk/cli.cjs check IN.json [MORE.json ...]
 node sdk/cli.cjs card IN.json OUT.pbc
 node sdk/cli.cjs extract IN.pbc OUT.json
 node sdk/cli.cjs build IN.json OUT.gba
+node sdk/cli.cjs native IN.json OUT.h
 node sdk/cli.cjs sd IN.json CARD_ROOT`;
 function load(romName,wasmName,marker){
  const read=name=>fs.readFileSync(path.join(__dirname,'../studio/src',name));
@@ -31,6 +32,7 @@ function run([cmd,input,out,...args]){
  if(!input||(!out&&cmd!=='check')||(args.length&&!['set','check'].includes(cmd)))throw Error(usage);
  const sdk=createPlayBit({
   'starcatch@2':load('template.gba','preview.wasm','GBXSC002'),
+  'cavern@1':load('maze.gba','maze.wasm','PBXMA001'),
   'bridge@1':load('bridge.gba','bridge.wasm','PBXBR001')
  });
  const {templates,BRIDGE,STAR,ensure,parseProject,fingerprint,encode}=sdk;
@@ -40,8 +42,8 @@ function run([cmd,input,out,...args]){
   parseProject(text);output(out,text);
  }
  if(cmd==='new'){
-  ensure(['star','bridge','quiz'].includes(input),usage);
-  const template=input==='star'?STAR:BRIDGE,t=templates[template],cfg=t.defaults.slice();
+  ensure(['star','bridge','quiz','maze'].includes(input),usage);
+  const template=input==='maze'?sdk.MAZE:input==='star'?STAR:BRIDGE,t=templates[template],cfg=t.defaults.slice();
   const title=input==='quiz'?'单词桥':t.title;
   if(input==='quiz')cfg[4]=2;
   return writeProject({template,title,id:crypto.randomBytes(12).toString('hex'),revision:1,parent:null,content:fingerprint(title,cfg)},cfg);
@@ -75,6 +77,11 @@ function run([cmd,input,out,...args]){
   const card=PlayCard.blank();
   PlayCard.save(card,Buffer.from(JSON.stringify(encode(meta,cfg))),{provision:true});
   return output(out,card);
+ }
+ if(cmd==='native'){
+  ensure(meta.template===sdk.MAZE,'原生目标目前支持晶洞探险');
+  sdk.playable(t,cfg);
+  return output(out,'static const unsigned char cavern_asset[318]={'+cfg.join(',')+'};\n');
  }
  if(cmd==='build')return output(out,sdk.buildRom(t,cfg));
  if(cmd==='sd'){

@@ -1,13 +1,14 @@
 let blockUndo=[],dragRule=-1;
 function rowsOf(data){
  const rows=[];
- for(let i=125;i<data.length;i+=4)rows.push(data.slice(i,i+4));
+ for(let i=125;i<Math.min(141,data.length)&&data[i];i+=4)rows.push(data.slice(i,i+4));
  return rows;
 }
 function commitBlocks(rows,record=true){
  if(rows.length>4)return;
  const scroll=$('#chains').scrollTop;
  const next=cfg.slice(0,125).concat(rows.flat());
+ if(isMaze())next.push(...Array(141-next.length).fill(0),...cfg.slice(141));
  validateConfig(current(),next);
  if(record){
   blockUndo.push(rowsOf(cfg));
@@ -37,7 +38,7 @@ function showBlocks(){
  if(!rows.length){
   const sample=document.createElement('button');sample.id='sampleBlock';
   sample.innerHTML='<b>试试第一条程序</b><span></span><strong>＋ 使用示例</strong>';
-  sample.querySelector('span').textContent=bridge?'当桥出现时，让信使加速 2 秒。':'每次接到星星时，让飞船闪出金色星光。';
+  sample.querySelector('span').textContent=isMaze()?'每次收集水晶时，让探险员闪出金色星光。':bridge?'当桥出现时，让信使加速 2 秒。':'每次接到星星时，让飞船闪出金色星光。';
   sample.onclick=()=>commitBlocks([bridge?[4,0,2,2]:[2,0,3,1]]);
   list.append(sample);
  }
@@ -55,10 +56,10 @@ function showBlocks(){
   up.onclick=()=>moveRule(i,i-1);down.onclick=()=>moveRule(i,i+1);
   remove.onclick=()=>{rows.splice(i,1);commitBlocks(rows)};
   const set=(k,n)=>{row[k]=n;commitBlocks(rows)};
-  const events=bridge?['游戏开始','到达旗帜','答错或掉落','桥出现']:['游戏开始','接到星星','撞上陨石','漏接星星'];
+  const events=isMaze()?['游戏开始','拾取水晶','踏上尖刺','拾取补给']:bridge?['游戏开始','到达旗帜','答错或掉落','桥出现']:['游戏开始','接到星星','撞上陨石','漏接星星'];
   node.querySelector('.when').append(choose('事件',events,event-1,n=>set(0,n+1)),'时');
   const predicate=node.querySelector('.check'),numbers=['1','2','3','4','5'];
-  predicate.append(choose('条件',['总是成立','生命 ≤',bridge?'过桥次数 ≥':'连击 ≥'],check===0?0:check<=5?1:2,n=>set(1,[0,2,bridge?6:8][n])));
+  predicate.append(choose('条件',['总是成立','生命 ≤',isMaze()?'水晶数 ≥':bridge?'过桥次数 ≥':'连击 ≥'],check===0?0:check<=5?1:2,n=>set(1,[0,2,bridge?6:8][n])));
   if(check)predicate.append(choose('条件值',numbers,(check-1)%5,n=>set(1,n+(check>5?6:1))));
   const effect=node.querySelector('.effect');
   effect.append(choose('动作',['恢复 1 颗心','加速 50%','闪出星光'],action-1,n=>{row[3]=n===1?2:1;set(2,n+1)}));
@@ -74,7 +75,7 @@ function blockTrace(){
   total+=n;
   if(el.dataset.count!==String(n)){el.dataset.count=n;el.textContent='触发 '+n+' 次'}
  });
- const msg=cfg.length===125?'示例不会改变作品，点击后才加入。':total?'本局已触发 '+total+' 次 · 满血时不会额外加心。':'点「运行程序」试玩，触发次数会显示在规则旁。';
+ const msg=!$('#chains .chain')?'示例不会改变作品，点击后才加入。':total?'本局已触发 '+total+' 次 · 满血时不会额外加心。':'点「运行程序」试玩，触发次数会显示在规则旁。';
  if($('#trace').textContent!==msg)$('#trace').textContent=msg;
 }
 $('#addBlock').onclick=()=>{

@@ -21,3 +21,6 @@ grep -qx preserve "$d/sd/roms/gba/"*.gba
 if playbit set "$d/a.json" "$d/invalid.json" threshold=42 2>/dev/null; then exit 1; fi
 test ! -f "$d/invalid.json"
 echo "SDK and simulated SD round trip passed."
+
+playbit native examples/晶洞探险.playbit.json "$d/level.h"
+cmp firmware/main/cavern_asset.h "$d/level.h"

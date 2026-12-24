@@ -1,5 +1,6 @@
 // Answers come from the active WebAssembly module, not a second scoring model.
 function lesson(){
+ if(isMaze())return mazeLesson();
  const bridge=isBridge(),quiz=bridge&&cfg[4]===2;
  const choices=$('#answers'),result=$('#answerResult');
  choices.replaceChildren();result.replaceChildren();

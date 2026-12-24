@@ -16,3 +16,6 @@ backup*/
 备份/
 studio/GameBox.html
 playcard/双区写卡演示.html
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old

@@ -37,7 +37,9 @@ function importText(raw){
 function compare(other){
  const diff=[];
  indices.forEach((k,i)=>{if(other[k]!==cfg[k])diff.push(current().fields[i][0]+' '+other[k]+' → '+cfg[k])});
- if(other.slice(125).join()!==cfg.slice(125).join())diff.push('积木程序');
+ if(isMaze()&&other.slice(141,201).join()!==cfg.slice(141,201).join())diff.push('地图');
+ if(isMaze()&&other.slice(201).join()!==cfg.slice(201).join())diff.push('第二帧');
+ if(other.slice(125,141).join()!==cfg.slice(125,141).join())diff.push('积木程序');
  if(other[5]!==cfg[5])diff.push('配色');
  if(other.slice(6,124).some((n,i)=>n!==cfg[i+6]))diff.push('角色');
  return diff.length?'与当前相比 · '+diff.join('、'):'玩法与画面相同';

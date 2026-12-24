@@ -4,6 +4,7 @@ from pathlib import Path
 src = Path('src')
 html = (src/'ui.html').read_text()
 for name, filename in [
+    ('CAVERN_JS','cavern.js'),('CAVERN_CSS','cavern.css'),
     ('MAKER_CSS','maker.css'), ('BLOCK_JS','blocks.js'), ('OS_HTML','os.html'), ('OS_JS','os.js'),
     ('SDK_JS','../../sdk/playbit.js'), ('LESSON_JS','lessons.js'), ('PROJECT_JS','projects.js'), ('PROJECT_CSS','projects.css'),
     ('DEVICE_HTML','devices.html'), ('DEVICE_CSS','devices.css'),
@@ -14,6 +15,7 @@ for name, filename in [
     html = html.replace('@@'+name+'@@', (src/filename).read_text())
 for prefix, template, preview, marker in [
     ('', 'template', 'preview', b'GBXSC002'),
+    ('MAZE_', 'maze', 'maze', b'PBXMA001'),
     ('BRIDGE_', 'bridge', 'bridge', b'PBXBR001')
 ]:
     rom = (src/(template+'.gba')).read_bytes()

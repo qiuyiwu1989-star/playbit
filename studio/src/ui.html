@@ -93,6 +93,7 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 @@PROJECT_CSS@@
 @@LIBRARY_CSS@@
 @@MAKER_CSS@@
+@@CAVERN_CSS@@
 </style>
 <body>
 <header><nav><div class="left"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#6a4ade"/><path fill="white" d="M9 9h18v3h3v15h-6v-3H12v3H6V12h3z"/><path fill="#6747dc" d="M12 13h3v3h3v3h-3v3h-3v-3H9v-3h3zm12 1h3v3h-3zm-4 4h3v3h-3z"/></svg><div>Play<span>Bit</span></div></div><div class="divider"></div><span class="sub">Studio</span></div>
@@ -128,13 +129,21 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 <div id="makeHelp"></div>
 </section>
 <aside class="panel editor">
-<div class="tabbar"><button data-tab="rules" class="active" data-i="sliders">玩法</button><button data-tab="blocks">积木</button><button data-tab="art" data-i="brush">画面</button><button data-tab="lesson" data-i="info">实验</button><button data-tab="versions" data-i="history">版本</button></div>
+<div class="tabbar"><button data-tab="rules" class="active" data-i="sliders">玩法</button><button data-tab="map" hidden>地图</button><button data-tab="blocks">积木</button><button data-tab="art" data-i="brush">画面</button><button data-tab="lesson" data-i="info">实验</button><button data-tab="versions" data-i="history">版本</button></div>
 <section id="rules"><div id="presetTitle" class="section">难度预设</div><div class="presets"><button>轻松</button><button>标准</button><button>挑战</button></div>
 <div id="lightLab" hidden>
  <label for="light" class="row">模拟光线 <output id="reading"></output></label>
  <input type="range" min="0" max="100" step="5" id="light">
  <div class="row"><button id="dark">遮光</button><span id="lightState"></span><button id="bright">照亮</button></div>
 </div><div id="sliders"></div><div id="scoreHint"></div><div class="row bottom"><span class="muted" id="modified">标准玩法</span><button id="reset" class="plain" data-i="reset">还原玩法</button></div></section>
+<section id="map" hidden>
+ <div class="row section">晶洞地图 <button id="emptyMap">空白</button><button id="restoreMap">示例</button><button id="mapUndo">撤销</button></div>
+ <canvas id="mapBoard" width="480" height="276" aria-label="10 列 6 行地图"></canvas>
+ <div id="brushes"></div>
+ <div id="mapHealth" role="status"></div>
+ <div class="row mapActions"><button id="route">显示路线</button><button id="autoMap">演示通关</button><button class="primary" id="testMap">▶ 试玩地图</button></div>
+ <p class="tip">选择图块后点击或拖动画地图。用地面擦除，选起点或出口后点击新位置移动它。先收集全部水晶，再进入出口。</p>
+</section>
 <section id="blocks" hidden>
  <div class="row section">事件程序 <button class="plain" id="undoBlock">撤销</button></div>
  <div id="chains"></div>
@@ -145,6 +154,7 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 </section>
 <section id="art" hidden><div class="section">星空配色</div><div class="swatches"><button><i style="background:linear-gradient(#0b103d,#924492)"></i>星云紫</button><button><i style="background:linear-gradient(#0a2444,#218b89)"></i>极光青</button><button><i style="background:linear-gradient(#421c54,#d95764)"></i>日落橙</button></div>
 <div class="row section"><span id="artName">飞船像素画板</span><button class="plain" id="undo">撤销</button><button class="plain" id="stock">原版飞船</button></div>
+<div class="row" hidden id="poses"><button data-pose="0">帧 1</button><button data-pose="1">帧 2</button><button id="copyPose">复制到 2</button><canvas id="actorPreview" width="52" height="36" aria-label="走路预览"></canvas></div>
 <canvas width="390" height="270" id="board"></canvas><div class="palette"></div><p class="tip" id="artTip">拖动画笔改造飞船。选橡皮擦清除像素，尾焰由游戏自动绘制。</p></section>
 <section id="lesson" hidden>
  <h3 id="lessonTopic"></h3><p id="lessonRule"></p><strong id="question"></strong>
@@ -175,8 +185,9 @@ all('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)))
 const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const rom=bytes('@@ROM@@'),wasm=bytes('@@WASM@@'),offset=@@OFFSET@@;
 @@SDK_JS@@
-const {templates,STAR,BRIDGE,indices,presets,fields,defaults,fingerprint,scoreTests,encode,ensure,validateConfig,parseProject,filenameFor,buildRom}=createPlayBit({
+const {MAZE,mazePresets,inspectMap,playable,templates,STAR,BRIDGE,indices,presets,fields,defaults,fingerprint,scoreTests,encode,ensure,validateConfig,parseProject,filenameFor,buildRom}=createPlayBit({
  'starcatch@2':{rom,wasm,offset},
+ 'cavern@1':{rom:bytes('@@MAZE_ROM@@'),wasm:bytes('@@MAZE_WASM@@'),offset:@@MAZE_OFFSET@@},
  'bridge@1':{rom:bytes('@@BRIDGE_ROM@@'),wasm:bytes('@@BRIDGE_WASM@@'),offset:@@BRIDGE_OFFSET@@}
 });
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('sc2'+k))||f}catch{return f}};
@@ -188,6 +199,7 @@ function notify(msg,sticky=false){
  if(!sticky)tipTimer=setTimeout(()=>$('#toast').hidden=true,3700);
 }
 function tab(k){
+ if(k==='map')drawMap();
  if(k==='versions')historyList();
  if(k==='lesson')lesson();
  if(k==='blocks')showBlocks();
@@ -197,6 +209,7 @@ for(const el of all('[data-tab]'))el.onclick=()=>tab(el.dataset.tab);
 let core,params,video,lastState=-1,held=0,tap=0,anchor=0;
 @@PLAYCARD_JS@@
 @@LIBRARY_JS@@
+@@CAVERN_JS@@
 @@LESSON_JS@@
 @@BLOCK_JS@@
 @@OS_JS@@
@@ -210,6 +223,7 @@ function advance(keys){
  ctx.putImageData(video,0,0);drawDisplay();liveLight();if(!$('#blocks').hidden)blockTrace();
  if(lastState!==core.state()){
   lastState=core.state();$('#state').textContent=['按 '+keyName(bindings()[2])+' 或 A 开始','游戏中','已暂停','本局结束','修改玩法'][lastState];updateHelp();
+  if(lastState===3&&isMaze()&&core.victory()){$('#state').textContent='逃出晶洞';stopDemo()}
   if(lastState===3&&isBridge()&&core.phase()===3)$('#state').textContent='过桥成功';
  }
 }
@@ -227,13 +241,14 @@ function updateHelp(){
 $('#make').onclick=()=>{
  document.activeElement?.blur();
  if(!core)return;
- activeKeys.clear();tap=0;keyStyle();advance(0);
+ stopDemo();activeKeys.clear();tap=0;keyStyle();advance(0);
  if(lastState===4){advance(2);advance(0);return}
  if(lastState===0||lastState===3){advance(1);advance(0)}
  if(lastState===1){advance(0);advance(8);advance(0)}
  if(lastState===2){advance(1);advance(0)}
 };
 function reset(play=false){
+ stopDemo();
  if(!core)return;held=tap=0;activeKeys.clear();keyStyle();params.fill(0);params.set(cfg);core.begin();advance(0);
  if(play){advance(1);advance(0)}
 }
@@ -244,10 +259,11 @@ function keyStyle(){
 }
 function input(k,v){if(v){activeKeys.set(k,v);tap|=v}else activeKeys.delete(k);keyStyle()}
 function loop(t){
+ actorPreview(t);
  if($('dialog[open]')){anchor=t;requestAnimationFrame(loop);return}
  if(!anchor)anchor=t;
  let delta=Math.min(t-anchor,80);
- while(delta>=16.67){advance(held|tap);tap=0;delta-=16.67}
+ while(delta>=16.67){advance(demoKeys(held|tap));tap=0;delta-=16.67}
  anchor=t-delta;requestAnimationFrame(loop)
 }
 $('#restart').onclick=()=>reset(true);
@@ -280,7 +296,7 @@ fields.forEach(([name,min,max,step],i)=>{
  el.innerHTML='<label class="row" for="p'+i+'">'+name+'<output></output></label><input type="range" id="p'+i+'" min="'+min+'" max="'+max+'" step="'+step+'">';
  $('#sliders').append(el);
  const slider=el.querySelector('input');
- slider.oninput=()=>{cfg[indices[i]]=+slider.value;refresh(true)};
+ slider.oninput=()=>{cfg[indices[i]]=+slider.value;if(isMaze()&&i===4)updateKeys();refresh(true)};
  slider.onpointerup=()=>slider.blur();
 });
 function refresh(restart=false){
@@ -290,6 +306,7 @@ function refresh(restart=false){
  if(document.activeElement!==$('#projectName'))$('#projectName').value=meta.title;
  $('.project h1').style.setProperty('--title-size',Math.max(4,meta.title.length+1)+'em');
  if(core)describe();
+ if(!$('#map').hidden)drawMap();
  if(!$('#lesson').hidden)lesson();
  if(!$('#blocks').hidden)showBlocks();
  if(!$('#versions').hidden)historyList();
@@ -297,17 +314,17 @@ function refresh(restart=false){
  $('#filename').textContent=filename()+'  ·  32 KB';
  current().fields.forEach(([name,min,max,step,unit],i)=>{
   let input=$('#p'+i);input.value=cfg[indices[i]];input.style.setProperty('--fill',(cfg[indices[i]]-min)*100/(max-min)+'%');
-  input.previousElementSibling.querySelector('output').textContent=cfg[indices[i]]+unit;
+  input.previousElementSibling.querySelector('output').textContent=isMaze()&&i===4?(cfg[4]?'开':'关'):cfg[indices[i]]+unit;
  });
- const matches=isBridge()?cfg[4]:cfg[124]===5?presets.findIndex(a=>a.every((x,i)=>x===cfg[i])):-1;
+ const matches=isBridge()?cfg[4]:cfg[124]===5?(isMaze()?mazePresets:presets).findIndex(a=>a.every((x,i)=>x===cfg[i])):-1;
  $('#modified').textContent=isBridge()?triggerNames[cfg[4]]+'搭桥':matches<0?'自定义玩法':['轻松玩法','标准玩法','挑战玩法'][matches];
  all('#rules .presets button').forEach((b,i)=>b.classList.toggle('selected',i===matches));
  all('.swatches button').forEach((b,i)=>b.classList.toggle('selected',i===cfg[5]));
  paint();
 }
 all('#rules .presets button').forEach((b,i)=>b.onclick=()=>{
- if(isBridge()){cfg[4]=i;updateKeys()}else{cfg.splice(0,5,...presets[i]);cfg[124]=5}
- refresh(true);
+ if(isBridge()){cfg[4]=i;updateKeys()}else{cfg.splice(0,5,...(isMaze()?mazePresets:presets)[i]);cfg[124]=5}
+ if(isMaze())updateKeys();refresh(true);
 });
 $('#reset').onclick=()=>{
  if(!isBridge())return $('#rules .presets button:nth-child(2)').click();
@@ -325,19 +342,19 @@ inks.forEach((color,i)=>{
 function paint(){
  const pal=inks.slice();if(cfg[5]===1){pal[3]='#f09030';pal[4]='#085060';pal[7]='#18c0a8'}if(cfg[5]===2){pal[4]='#802858';pal[7]='#f88070'}
  bc.fillStyle='#363450';bc.fillRect(0,0,390,270);
- for(let i=0;i<117;i++){bc.fillStyle=cfg[7+i]?pal[cfg[7+i]]:((i%2)?'#24243c':'#292942');bc.fillRect(i%13*30,Math.floor(i/13)*30,29,29)}
+ for(let i=0;i<117;i++){bc.fillStyle=cfg[artOffset()+i]?pal[cfg[artOffset()+i]]:((i%2)?'#24243c':'#292942');bc.fillRect(i%13*30,Math.floor(i/13)*30,29,29)}
  all('.palette button').forEach((b,i)=>{b.classList.toggle('selected',pen===i);b.style.background=pal[i]});
  $('#undo').disabled=!undo.length;
 }
-function remember(){undo.push(cfg.slice(6,124));if(undo.length>40)undo.shift()}
+function remember(){undo.push({frameIndex,pixels:cfg.slice(6,124),stride:cfg.slice(201)});if(undo.length>40)undo.shift()}
 function draw(e){
  let r=board.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*13/r.width),y=Math.floor((e.clientY-r.top)*9/r.height);
- if(x>=0&&x<13&&y>=0&&y<9){cfg[6]=1;cfg[7+x+13*y]=pen;refresh()}
+ if(x>=0&&x<13&&y>=0&&y<9){cfg[6]=1;cfg[artOffset()+x+13*y]=pen;refresh()}
 }
 board.onpointerdown=e=>{remember();board.setPointerCapture(e.pointerId);draw(e)};
 board.onpointermove=e=>{if(board.hasPointerCapture(e.pointerId))draw(e)};
-$('#undo').onclick=()=>{if(undo.length){cfg.splice(6,118,...undo.pop());refresh()}};
-$('#stock').onclick=()=>{remember();cfg.splice(6,118,...current().defaults.slice(6,124));refresh()};
+$('#undo').onclick=()=>{if(undo.length){const old=undo.pop();cfg.splice(6,118,...old.pixels);if(isMaze()){cfg.splice(201,117,...old.stride);frameIndex=old.frameIndex;updateFrames()}refresh()}};
+$('#stock').onclick=()=>{remember();const at=artOffset();if(isMaze())cfg.splice(at,117,...current().defaults.slice(at,at+117));else cfg.splice(6,118,...current().defaults.slice(6,124));refresh()};
 @@PROJECT_JS@@
 $('#export').onclick=()=>{
  if(lastState===4){notify('请先应用或取消修改');return}

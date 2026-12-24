@@ -27,7 +27,7 @@ const handheld=(()=>{
   if(item.cover)return item.cover;
   const thumb=document.createElement('canvas');thumb.width=240;thumb.height=160;
   const vm=engine(item.t);
-  new Uint8Array(vm.memory.buffer,vm.settings(),141).set(item.data);
+  new Uint8Array(vm.memory.buffer,vm.settings(),item.t.size||141).set(item.data);
   vm.begin();
   const addr=vm.frame(0);
   thumb.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(vm.memory.buffer,addr,153600),240,160),0,0);
@@ -48,7 +48,7 @@ const handheld=(()=>{
    row.innerHTML='<div><b></b><small></small></div><i></i>';
    row.prepend(cover(item));
    row.querySelector('b').textContent=item.title;
-   row.querySelector('small').textContent=item.source+(item.data.length>125?' · '+(item.data.length-125)/4+' 条积木':'');
+   row.querySelector('small').textContent=item.source+(rowsOf(item.data).length?' · '+rowsOf(item.data).length+' 条积木':'');
    row.querySelector('i').textContent=(pinned(item.id)?'★ ':'')+(running?.item===item?'继续':'▶');
    row.onclick=()=>{index=i;launch()};shelf.append(row);
   }
@@ -71,7 +71,7 @@ const handheld=(()=>{
    $('#osLaunch').disabled=running.mode===4;
    $('#osMessage').textContent=running.item.title+' · '+['准备','游戏中','暂停','结束','MAKE'][running.mode];
    $('#osGuide').textContent=running.mode===4?'↑ ↓ 选项，← → 调整，Z 应用并重开，X 取消。应用后点「另存到版本」保留作品。':
-    (running.item.template===STAR?'左右移动，X 加速。':running.item.data[4]===2?'Z 选 A，X 选 B，答对后向右走。':'按 X '+(running.item.data[4]?'照亮':'遮光')+'，向右走到旗帜。')+'空格暂停，M 改玩法，Esc 返回作品库。';
+    (running.item.template===MAZE?'方向键移动，收齐水晶后到出口。':running.item.template===STAR?'左右移动，X 加速。':running.item.data[4]===2?'Z 选 A，X 选 B，答对后向右走。':'按 X '+(running.item.data[4]?'照亮':'遮光')+'，向右走到旗帜。')+'空格暂停，M 改玩法，Esc 返回作品库。';
   }
  }
  function frame(now){
@@ -83,6 +83,7 @@ const handheld=(()=>{
  }
  function launch(){
   if(!selected()||active)return;
+  try{playable(selected().t,selected().data)}catch(e){$('#osMessage').textContent=e.message;return}
   if(running?.item!==selected()&&selected().data[6]&&!selected().data.slice(7,124).some(Boolean)){
    $('#osMessage').textContent='角色是空的，先回到画板绘制角色';return;
   }
@@ -90,7 +91,7 @@ const handheld=(()=>{
   $('#pin').textContent='返回作品库';$('#osLaunch').textContent='另存到版本';$('#osMake').disabled=false;
   if(running?.item!==selected()){
    const item=selected(),vm=engine(item.t);
-   running={item,vm,params:new Uint8Array(vm.memory.buffer,vm.settings(),141)};
+   running={item,vm,params:new Uint8Array(vm.memory.buffer,vm.settings(),item.t.size||141)};
    running.params.set(item.data);vm.begin();draw(1);
   }
   running.mode=-1;draw(0);last=performance.now();animation=requestAnimationFrame(frame);

@@ -6,19 +6,24 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent
 files = [
-    'LICENSE', 'NOTICE', 'studio/GameBox.html', 'docs/lesson.md', 'docs/blocks.md',
+    'LICENSE', 'NOTICE', 'studio/GameBox.html', 'docs/lesson.md', 'docs/blocks.md', 'docs/cavern.md',
     'playcard/双区写卡演示.html', 'playcard/三连星.playbit.json',
     'playcard/基线五连.playbit.json', 'playcard/card.js',
     'studio/src/preview.wasm', 'studio/src/template.gba',
+    'studio/src/maze.wasm', 'studio/src/maze.gba',
     'studio/src/bridge.wasm', 'studio/src/bridge.gba',
     'sdk/cli.cjs', 'sdk/playbit.js', 'sdk/README.md', 'sdk/bridge.h', 'sdk/blocks.h',
 ]
 examples = ['playcard/三连星.playbit.json', 'examples/消失的桥.playbit.json',
             'examples/见光搭桥.playbit.json', 'examples/单词桥.playbit.json',
-            'examples/星光冲刺.playbit.json', 'examples/疾风信使.playbit.json']
-intro = """PlayBit Studio 0.5.0 · 离线体验包
+            'examples/星光冲刺.playbit.json', 'examples/疾风信使.playbit.json',
+            'examples/晶洞探险.playbit.json']
+intro = """PlayBit Studio 0.6.0 · 离线体验包
 
 先完整解压，用电脑浏览器打开 studio/GameBox.html。无需网络、账号或开发环境。
+
+在「游戏库」选《晶洞探险》，先试「演示通关」，再点「空白」画地图，到「画面」编辑两个走路姿势。
+方向键移动，按住 X 冲刺，收齐水晶后进入出口。详见 docs/cavern.md。
 
 点「积木」使用示例，或打开 examples 下的星光冲刺和疾风信使，按「运行程序」试玩。
 点「掌机 OS」，方向键选择作品，Z 确认，X 返回，M 修改玩法。另存到版本后可回到 Studio 编辑。

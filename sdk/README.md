@@ -64,3 +64,11 @@ node sdk/cli.cjs sd shade.json test-card
 | do 和 value | heal 取 1，boost 为 1 到 5 秒，spark 为金、冰蓝、粉三色之一，依次取 1、2、3 |
 
 [sdk/blocks.h](blocks.h) 在实际游戏中执行规则。每个事件最多扫描四行，不能运行任意脚本。显示设置、收藏和当前局进度不写入 GBA。
+
+## 晶洞工程
+
+`node sdk/cli.cjs new maze level.json` 创建 cavern@1 工程，使用格式 playbit-project/0.3。可用 `set` 调整 lives、speed、damage、heal、dash、frameInterval。地图宽 10 高 6，按行保存。地面、墙、起点、出口、水晶、尖刺和补给依次取 0 至 6。explorer 下的 pixels 与 stride 分别是两个 13 × 9 像素帧。
+
+配置为 318 字节。前 125 字节含参数和站姿，接下来 16 字节为积木，未用位置补零。偏移 141 开始是 60 个图块，偏移 201 开始是 117 个第二帧像素。没有使用积木时 blocks 为空数组。
+
+`node sdk/cli.cjs native level.json level.h` 可生成供 ESP-IDF 工程编译的资源数组。生成 GBA 或原生资源时会拒绝空白角色帧和被墙隔断的目标。校验只检查地图连通性，不预测尖刺伤害。详见[原生原型说明](../firmware/README.md)。

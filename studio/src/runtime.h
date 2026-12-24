@@ -7,12 +7,15 @@ typedef unsigned char u8;
 #define DISP REG(0x4000000)
 #define LINE REG(0x4000006)
 #define KEYS REG(0x4000130)
-static u8 config[141];
+#ifndef PB_SIZE
+#define PB_SIZE 141
+#endif
+static u8 config[PB_SIZE];
 #ifdef PREVIEW
 static u16 PAL[256], screen[160*120];
 #else
 // Fixed-size parameter block for ROM export. The editor never changes machine code.
-const volatile struct {char magic[8]; u8 data[141];} preset={PB_MARKER,{PB_DEFAULTS}};
+const volatile struct {char magic[8]; u8 data[PB_SIZE];} preset={PB_MARKER,{PB_DEFAULTS}};
 
 #define PAL ((volatile u16 *)0x5000000)
 #endif
@@ -112,11 +115,13 @@ static void background(void){
 #else
  DMA[0]=(u32)bg;DMA[1]=(u32)buf;DMA[2]=0x84000000u|9600;
 #endif
+#ifndef PB_TILED
  for(int i=0;i<24;i++){
   int y=((frames>>(1+(i&1)))+i*31)&127;
   int x=(i*73+9)&255;
   if(((frames+(i<<3))&127)<13)sparkle(x,y,ICE);else dot(x,y,WHITE);
  }
+#endif
 }
 static void overlay(const u8 *title){
   box(45,39,150,83,INK);box(45,39,150,2,VIOLET);box(45,120,150,2,BLUE);

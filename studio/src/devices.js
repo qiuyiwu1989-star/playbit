@@ -102,7 +102,7 @@ function bindings(){
 function updateKeys(){
  codes={Enter:8};
  const word=isBridge()&&cfg[4]===2;
- const captions=isBridge()?[word?'开始 / 选 A':'开始',word?'选 B':cfg[4]?'照亮':'遮光',word?'选项':'调光']:['开始','加速','选项'];
+ const captions=isMaze()?['开始',cfg[4]?'冲刺':'冲刺关','移动']:isBridge()?[word?'开始 / 选 A':'开始',word?'选 B':cfg[4]?'照亮':'遮光',word?'选项':'调光']:['开始','加速','选项'];
  actions[2][0]=captions[0]+' · A';actions[3][0]=captions[1]+' · B';
  actions[5][0]=captions[2]+' ↑';actions[6][0]=captions[2]+' ↓';
  all('.keys em').forEach((el,i)=>el.textContent=captions[i]);

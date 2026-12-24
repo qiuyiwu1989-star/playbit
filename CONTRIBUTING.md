@@ -36,11 +36,11 @@ bash check.sh --browser
 
 ## 代码位置
 
-- `studio/src/game.c` 和 `bridge.c` 分别实现两个游戏，共用 `runtime.h`、`platform.h` 和 `make.h`。
+- `studio/src/game.c` 、`bridge.c` 和 `maze.c` 分别实现三个游戏，共用 `runtime.h`、`platform.h` 和 `make.h`。
 - `studio/src/projects.js` 处理编辑器历史版本，`sdk/playbit.js` 负责工程格式和校验。修改参数布局时要同步修改旧工程升级逻辑、导出模板和测试。
 - `studio/src/devices.json` 控制预览配置。新的设备布局请附窄屏与宽屏测试。
 - `playcard/card.js` 只处理字节和提交顺序。项目数据须另做语义校验。
 
 ## 离线体验包
 
-在仓库根目录构建并完成回归后，运行 `python3 package.py`。脚本按文件清单重新生成 `PlayBit-offline.zip`，其中包含从示例工程构建的六个 GBA 文件。打包前如需保留同名的旧包，请先另存。
+在仓库根目录构建并完成回归后，运行 `python3 package.py`。脚本按文件清单重新生成 `PlayBit-offline.zip`，其中包含从示例工程构建的七个 GBA 文件。打包前如需保留同名的旧包，请先另存。
