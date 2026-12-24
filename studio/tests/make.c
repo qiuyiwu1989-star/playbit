@@ -24,5 +24,13 @@ int main(void){
  assert(combo==1&&score==50);
  hit(START);hit(A);hit(START);hit(A);
  assert(mode==PLAY&&config[124]==5&&config[0]==3&&config[4]==100);
+ const u8 script[]={ON_SUCCESS,8,BOOST,2,ON_DAMAGE,2,HEAL,1,ON_DAMAGE,2,SPARK,3,ON_SPECIAL,0,SPARK,1};
+ for(int i=0;i<16;i++)config[125+i]=script[i];
+ reset();star_event(1);star_event(1);assert(!turbo);
+ star_event(1);assert(turbo==120&&triggered(0)==1&&score==30);
+ drops[0]=(Drop){120,126*16,0,2};tick(0,0);
+ assert(lives==3&&triggered(1)==1&&triggered(2)==0);
+ star_event(0);assert(triggered(3)==1&&tint==GOLD);
+ reset();assert(!triggered(0)&&!glint&&!turbo);
  puts("Game loop: 30 / 40 points, miss, cancel, apply, restore passed.");
 }

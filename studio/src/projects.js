@@ -27,7 +27,7 @@ function checkpoint(){
 function replaceDraft(next){
  if(!checkpoint())return;
  cfg=next.cfg.slice();meta=next.meta?{...next.meta}:fresh();
- meta.template??=STAR;undo=[];activate();refresh();historyList();tab('rules');
+ meta.template??=STAR;undo=[];blockUndo=[];activate();refresh();historyList();tab('rules');
  notify('已打开「'+meta.title+'」，原草稿已留在版本中');
 }
 function importText(raw){
@@ -37,6 +37,7 @@ function importText(raw){
 function compare(other){
  const diff=[];
  indices.forEach((k,i)=>{if(other[k]!==cfg[k])diff.push(current().fields[i][0]+' '+other[k]+' → '+cfg[k])});
+ if(other.slice(125).join()!==cfg.slice(125).join())diff.push('积木程序');
  if(other[5]!==cfg[5])diff.push('配色');
  if(other.slice(6,124).some((n,i)=>n!==cfg[i+6]))diff.push('角色');
  return diff.length?'与当前相比 · '+diff.join('、'):'玩法与画面相同';

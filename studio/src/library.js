@@ -6,7 +6,7 @@ function engine(t){
 }
 function activate(){
  const t=current();
- core=t.core;params=new Uint8Array(core.memory.buffer,core.settings(),125);
+ core=t.core;params=new Uint8Array(core.memory.buffer,core.settings(),141);
  video=null;lastState=-1;reset();
  const bridge=isBridge();
  $('#presetTitle').textContent=bridge?'哪种条件能搭桥？':'难度预设';
@@ -14,7 +14,7 @@ function activate(){
  $('#stock').textContent=bridge?'原版信使':'原版飞船';
  $('#artTip').textContent=bridge?'画一个送信的小伙伴。选橡皮擦清除像素，脚下的碰撞点保持不变。':'拖动画笔改造飞船。选橡皮擦清除像素，尾焰由游戏自动绘制。';
  $('.cover').classList.toggle('courier',bridge);
- all('.presets button').forEach((b,i)=>b.textContent=(bridge?triggerNames:['轻松','标准','挑战'])[i]);
+ all('#rules .presets button').forEach((b,i)=>b.textContent=(bridge?triggerNames:['轻松','标准','挑战'])[i]);
  t.fields.forEach(([label,min,max,step],i)=>{
   const input=$('#p'+i);
   input.previousElementSibling.firstChild.textContent=label;
@@ -25,7 +25,7 @@ function activate(){
 function initializeGames(){
  for(const [key,t] of Object.entries(templates)){
   const cover=engine(t);
-  new Uint8Array(cover.memory.buffer,cover.settings(),125).set(t.defaults);
+  new Uint8Array(cover.memory.buffer,cover.settings(),141).set(t.defaults);
   cover.begin();
   const addr=cover.frame(0),pixels=new Uint8ClampedArray(cover.memory.buffer,addr,240*160*4);
   $(key===STAR?'#newStar canvas':'#newBridge canvas').getContext('2d').putImageData(new ImageData(pixels,240,160),0,0);
@@ -102,8 +102,9 @@ function openCard(data){
 }
 function recoverRom(data){
  for(const [key,t] of Object.entries(templates)){
-  if(data.length!==t.rom.length||!t.rom.every((v,i)=>(i>=t.offset&&i<t.offset+125)||v===data[i]))continue;
-  const values=Array.from(data.slice(t.offset,t.offset+125));
+  if(data.length!==t.rom.length||!t.rom.every((v,i)=>(i>=t.offset&&i<t.offset+141)||v===data[i]))continue;
+  const values=Array.from(data.slice(t.offset,t.offset+141));
+  while(values.length>125&&values.slice(-4).every(x=>x===0))values.length-=4;
   validateConfig(t,values);
   return {cfg:values,meta:fresh(t.title+'副本',key)};
  }

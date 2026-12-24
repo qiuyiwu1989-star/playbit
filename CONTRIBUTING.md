@@ -43,4 +43,4 @@ bash check.sh --browser
 
 ## 离线体验包
 
-在仓库根目录构建并完成回归后，运行 `python3 package.py`。脚本按文件清单重新生成 `PlayBit-offline.zip`，其中包含从示例工程构建的四个 GBA 文件。打包前如需保留同名的旧包，请先另存。
+在仓库根目录构建并完成回归后，运行 `python3 package.py`。脚本按文件清单重新生成 `PlayBit-offline.zip`，其中包含从示例工程构建的六个 GBA 文件。打包前如需保留同名的旧包，请先另存。

@@ -31,5 +31,11 @@ int main(void){
  }
  assert(game.crossed==5&&game.phase==WON);
  config[0]=1;reset();walk(100);assert(game.phase==LOST&&mode==OVER);
+ const u8 script[]={ON_SPECIAL,0,BOOST,2,ON_DAMAGE,1,HEAL,1,ON_SUCCESS,6,SPARK,3};
+ for(int i=0;i<12;i++)config[125+i]=script[i];
+ config[4]=SHADE;reset();walk(25);
+ assert(game.lives==1&&game.phase==FALLING&&triggered(1)==1);
+ wait_frames(40);hit(B);walk(85);
+ assert(triggered(0)==1&&game.crossed==1&&triggered(2)==1&&tint==PINK);
  puts("Bridge: light boundary, grace, respawn, MAKE, words, win and loss passed.");
 }

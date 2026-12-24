@@ -92,12 +92,14 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 @@DEVICE_CSS@@
 @@PROJECT_CSS@@
 @@LIBRARY_CSS@@
+@@MAKER_CSS@@
 </style>
 <body>
 <header><nav><div class="left"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#6a4ade"/><path fill="white" d="M9 9h18v3h3v15h-6v-3H12v3H6V12h3z"/><path fill="#6747dc" d="M12 13h3v3h3v3h-3v3h-3v-3H9v-3h3zm12 1h3v3h-3zm-4 4h3v3h-3z"/></svg><div>Play<span>Bit</span></div></div><div class="divider"></div><span class="sub">Studio</span></div>
 <div class="right"><span id="device">本地预览</span><button id="libraryOpen">游戏库</button><button id="share">带走作品</button><button id="export" data-i="download">导出 GBA</button></div></nav></header>
 @@DEVICE_HTML@@
 @@LIBRARY_HTML@@
+@@OS_HTML@@
 <main>
 <div class="project row"><div class="left"><div class="cover"><svg viewBox="0 0 42 42"><path fill="#aff" d="M5 9h3v3H5zm27 4h3v3h-3zM8 28h3v3H8z"/><path fill="#ff9b55" d="M16 25h10v7h-3v5h-4v-5h-3z"/><path fill="white" d="M19 5h4v4h3v9h4v4h3v5H9v-5h3v-4h4V9h3z"/><path fill="#32befc" d="M18 13h6v7h-6z"/><path fill="#ff557a" d="M9 22h6v5H9zm18 0h6v5h-6z"/></svg></div><h1><input id="projectName" value="星际接球员" maxlength="20" title="点击修改作品名称" aria-label="作品名称"></h1><span class="badge">GBA</span><span id="saveState" class="muted"></span></div>
 <div class="right"><input type="file" accept=".json,.pbc,.gba,application/json" hidden id="fileInput">
@@ -105,7 +107,7 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 <button class="small" id="saveProject" data-i="save">保存工程</button><button class="small" id="save">保存版本</button></div></div>
 <div class="grid">
 <section class="preview panel">
-<div class="top row"><button id="pick" data-i="monitor" title="切换预览设备" aria-haspopup="dialog"><span>PixelOne 竖式</span></button><div class="tools"><button id="make" title="在游戏中改玩法">MAKE</button><button class="plain" id="restart" title="重新开始" aria-label="重新开始" data-i="reset">重新开始</button><button class="plain" id="focus" data-i="expand" title="放大试玩 / Esc" aria-label="切换大屏试玩"><span>放大画面</span></button></div></div>
+<div class="top row"><button id="pick" data-i="monitor" title="切换预览设备" aria-haspopup="dialog"><span>PixelOne 竖式</span></button><div class="tools"><button id="osOpen" aria-haspopup="dialog">掌机 OS</button><button id="make" title="在游戏中改玩法">MAKE</button><button class="plain" id="restart" title="重新开始" aria-label="重新开始" data-i="reset">重新开始</button><button class="plain" id="focus" data-i="expand" title="放大试玩 / Esc" aria-label="切换大屏试玩"><span>放大画面</span></button></div></div>
 <div class="stage"><span class="status" id="state">准备中</span><span class="res">240 × 160</span>
 <div class="console">
 <div class="bezel"><canvas id="screen" width="240" height="160" title="点击开始或暂停"></canvas></div>
@@ -126,13 +128,21 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 <div id="makeHelp"></div>
 </section>
 <aside class="panel editor">
-<div class="tabbar"><button data-tab="rules" class="active" data-i="sliders">玩法</button><button data-tab="art" data-i="brush">画面</button><button data-tab="lesson" data-i="info">实验</button><button data-tab="versions" data-i="history">版本</button></div>
+<div class="tabbar"><button data-tab="rules" class="active" data-i="sliders">玩法</button><button data-tab="blocks">积木</button><button data-tab="art" data-i="brush">画面</button><button data-tab="lesson" data-i="info">实验</button><button data-tab="versions" data-i="history">版本</button></div>
 <section id="rules"><div id="presetTitle" class="section">难度预设</div><div class="presets"><button>轻松</button><button>标准</button><button>挑战</button></div>
 <div id="lightLab" hidden>
  <label for="light" class="row">模拟光线 <output id="reading"></output></label>
  <input type="range" min="0" max="100" step="5" id="light">
  <div class="row"><button id="dark">遮光</button><span id="lightState"></span><button id="bright">照亮</button></div>
 </div><div id="sliders"></div><div id="scoreHint"></div><div class="row bottom"><span class="muted" id="modified">标准玩法</span><button id="reset" class="plain" data-i="reset">还原玩法</button></div></section>
+<section id="blocks" hidden>
+ <div class="row section">事件程序 <button class="plain" id="undoBlock">撤销</button></div>
+ <div id="chains"></div>
+ <button id="addBlock">＋ 添加规则</button>
+ <div class="row blockRun"><button id="runBlocks" class="primary">▶ 运行程序</button><span id="blockSummary"></span></div>
+ <div id="trace" aria-live="polite"></div>
+ <p class="tip">点击色块中的选项改程序。规则从上到下执行，用箭头或拖动编号排序。修改后重新开局。</p>
+</section>
 <section id="art" hidden><div class="section">星空配色</div><div class="swatches"><button><i style="background:linear-gradient(#0b103d,#924492)"></i>星云紫</button><button><i style="background:linear-gradient(#0a2444,#218b89)"></i>极光青</button><button><i style="background:linear-gradient(#421c54,#d95764)"></i>日落橙</button></div>
 <div class="row section"><span id="artName">飞船像素画板</span><button class="plain" id="undo">撤销</button><button class="plain" id="stock">原版飞船</button></div>
 <canvas width="390" height="270" id="board"></canvas><div class="palette"></div><p class="tip" id="artTip">拖动画笔改造飞船。选橡皮擦清除像素，尾焰由游戏自动绘制。</p></section>
@@ -180,6 +190,7 @@ function notify(msg,sticky=false){
 function tab(k){
  if(k==='versions')historyList();
  if(k==='lesson')lesson();
+ if(k==='blocks')showBlocks();
  for(const el of all('[data-tab]')){const on=k===el.dataset.tab;el.classList.toggle('active',on);$('#'+el.dataset.tab).hidden=!on}
 }
 for(const el of all('[data-tab]'))el.onclick=()=>tab(el.dataset.tab);
@@ -187,14 +198,16 @@ let core,params,video,lastState=-1,held=0,tap=0,anchor=0;
 @@PLAYCARD_JS@@
 @@LIBRARY_JS@@
 @@LESSON_JS@@
+@@BLOCK_JS@@
+@@OS_JS@@
 @@DEVICE_JS@@
 function advance(keys){
  const before=lastState,addr=core.frame(keys);
  if(before===4&&core.state()===1){
-  cfg=Array.from(params);refresh();notify('MAKE 已应用到草稿，可保存工程');
+  cfg=Array.from(params.slice(0,cfg.length));refresh();notify('MAKE 已应用到草稿，可保存工程');
  }
  if(!video)video=new ImageData(new Uint8ClampedArray(core.memory.buffer,addr,240*160*4),240,160);
- ctx.putImageData(video,0,0);drawDisplay();liveLight();
+ ctx.putImageData(video,0,0);drawDisplay();liveLight();if(!$('#blocks').hidden)blockTrace();
  if(lastState!==core.state()){
   lastState=core.state();$('#state').textContent=['按 '+keyName(bindings()[2])+' 或 A 开始','游戏中','已暂停','本局结束','修改玩法'][lastState];updateHelp();
   if(lastState===3&&isBridge()&&core.phase()===3)$('#state').textContent='过桥成功';
@@ -221,7 +234,7 @@ $('#make').onclick=()=>{
  if(lastState===2){advance(1);advance(0)}
 };
 function reset(play=false){
- if(!core)return;held=tap=0;activeKeys.clear();keyStyle();params.set(cfg);core.begin();advance(0);
+ if(!core)return;held=tap=0;activeKeys.clear();keyStyle();params.fill(0);params.set(cfg);core.begin();advance(0);
  if(play){advance(1);advance(0)}
 }
 const activeKeys=new Map();
@@ -247,6 +260,7 @@ $('#focus').onclick=()=>focusScreen(!document.body.classList.contains('focus'));
 $('#screen').onclick=()=>{if(lastState!==4)tap|=8};
 
 document.addEventListener('keydown',e=>{
+ if($('#os').open||e.target.tagName==='SELECT')return;
  if($('#profiles').open||$('#library').open||$('#exchange').open||e.target.id==='projectName')return;
  if($('#keyDialog').open)return handleMapping(e);
  if(e.code==='Escape'&&lastState===4){$('#make').click();return}
@@ -270,13 +284,14 @@ fields.forEach(([name,min,max,step],i)=>{
  slider.onpointerup=()=>slider.blur();
 });
 function refresh(restart=false){
- if(params)params.set(cfg);
+ if(params){params.fill(0);params.set(cfg)}
  if(restart)reset(lastState===1||lastState===2||lastState===4);
  const saved=write('draft',cfg)&&write('meta',meta);
  if(document.activeElement!==$('#projectName'))$('#projectName').value=meta.title;
  $('.project h1').style.setProperty('--title-size',Math.max(4,meta.title.length+1)+'em');
  if(core)describe();
  if(!$('#lesson').hidden)lesson();
+ if(!$('#blocks').hidden)showBlocks();
  if(!$('#versions').hidden)historyList();
  $('#saveState').textContent=saved?'草稿已保存':'临时草稿';
  $('#filename').textContent=filename()+'  ·  32 KB';

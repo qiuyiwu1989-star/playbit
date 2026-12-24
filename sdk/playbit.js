@@ -36,8 +36,31 @@ function testsFor(t,data){
  return cases.map(([light,answer])=>({input:[light,answer],open:!!t.core.match(trigger,limit,light,answer)}));
 }
 const ensure=(ok,message='工程数据不完整或数值超出范围')=>{if(!ok)throw Error(message)};
+const events=[null,'start','success','damage','special'];
+const effects=[null,'heal','boost','spark'];
+function decodeBlocks(data){
+ const blocks=[];
+ for(let i=125;i<data.length;i+=4){
+  const [event,condition,action,value]=data.slice(i,i+4);
+  ensure(event>=1&&event<=4&&condition>=0&&condition<=10&&action>=1&&action<=3&&
+   value>=1&&value<=[0,1,5,3][action],'积木参数不正确');
+  blocks.push({when:events[event],if:condition===0?'always':condition<=5?'livesAtMost':'progressAtLeast',
+   limit:condition>5?condition-5:condition,do:effects[action],value});
+ }
+ return blocks;
+}
+function compileBlocks(blocks){
+ ensure(Array.isArray(blocks)&&blocks.length>=1&&blocks.length<=4,'每个作品可添加 1 到 4 条规则');
+ return blocks.flatMap(b=>{
+  ensure(b&&typeof b==='object'&&Object.keys(b).length===5&&Number.isInteger(b.limit),'无法读取积木');
+  const check=b.if==='always'&&b.limit===0?0:
+   b.limit>=1&&b.limit<=5?(b.if==='livesAtMost'?b.limit:b.if==='progressAtLeast'?5+b.limit:-1):-1;
+  return [events.indexOf(b.when),check,effects.indexOf(b.do),b.value];
+ });
+}
 function validateConfig(t,data){
- ensure(data.length===125&&data.every(Number.isInteger));
+ ensure(data.length>=125&&data.length<=141&&(data.length-125)%4===0&&data.every(Number.isInteger));
+ decodeBlocks(data);
  ensure(data[5]>=0&&data[5]<=2&&[0,1].includes(data[6])&&data.slice(7,124).every(x=>x>=0&&x<=7));
  ensure(indices.every((k,i)=>{
   const [,min,max,step]=t.fields[i];
@@ -46,7 +69,8 @@ function validateConfig(t,data){
 }
 function parseProject(text){
  const p=JSON.parse(text);
- ensure(p?.format==='playbit-project/0.1'&&[STAR,BRIDGE].includes(p.template),'工程版本或游戏模板不受支持');
+ const coded=p?.format==='playbit-project/0.2';
+ ensure((coded||(p?.format==='playbit-project/0.1'&&p.blocks===undefined))&&[STAR,BRIDGE].includes(p.template),'工程版本或游戏模板不受支持');
  const t=templates[p.template],ship=p.template===STAR?p.ship:p.courier;
  const {title,id,revision,parent,content,rules,theme}=p;
  ensure(typeof title==='string'&&title.trim()===title&&title.length>0&&title.length<=20&&!/[\x00-\x1f]/.test(title));
@@ -56,7 +80,7 @@ function parseProject(text){
  ensure(ship?.width===13&&ship.height===9&&typeof ship.custom==='boolean'&&Array.isArray(ship.pixels)&&ship.pixels.length===117);
  ensure(rules&&typeof rules==='object'&&(p.template!==STAR||(rules.normalPoints===10&&rules.bonusPoints===20)));
  const values=t.rules.map(k=>rules[k]);
- const data=[...values.slice(0,5),theme,+ship.custom,...ship.pixels,values[5]];
+ const data=[...values.slice(0,5),theme,+ship.custom,...ship.pixels,values[5],...(coded?compileBlocks(p.blocks):[])];
  validateConfig(t,data);
  ensure(fingerprint(title,data)===content,'工程内容校验失败，已保留原草稿');
  const tests=testsFor(t,data);
@@ -74,7 +98,8 @@ function encode(meta,cfg){
  const rules=Object.fromEntries(t.rules.map((k,i)=>[k,cfg[indices[i]]]));
  if(t===templates[STAR])Object.assign(rules,{normalPoints:10,bonusPoints:20});
  const sprite={width:13,height:9,custom:!!cfg[6],pixels:cfg.slice(7,124)};
- return {format:'playbit-project/0.1',...meta,requires,rules,theme:cfg[5],
+ const program=cfg.length>125?{format:'playbit-project/0.2',blocks:decodeBlocks(cfg)}:{format:'playbit-project/0.1'};
+ return {...program,...meta,requires,rules,theme:cfg[5],
   [t===templates[BRIDGE]?'courier':'ship']:sprite,tests:testsFor(t,cfg)};
 }
 function filenameFor(t,cfg){
@@ -89,6 +114,6 @@ function buildRom(t,data){
  bytes.set(data,t.offset);return bytes;
 }
 for(const t of Object.values(templates))t.core=new WebAssembly.Instance(new WebAssembly.Module(t.wasm)).exports;
-return {templates,STAR,BRIDGE,indices,presets,fields,defaults,fingerprint,scoreTests,encode,ensure,validateConfig,parseProject,filenameFor,buildRom};
+return {decodeBlocks,templates,STAR,BRIDGE,indices,presets,fields,defaults,fingerprint,scoreTests,encode,ensure,validateConfig,parseProject,filenameFor,buildRom};
 }
 if(typeof module!=='undefined')module.exports=createPlayBit;

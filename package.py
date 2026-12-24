@@ -6,18 +6,23 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent
 files = [
-    'LICENSE', 'NOTICE', 'studio/GameBox.html', 'docs/lesson.md',
+    'LICENSE', 'NOTICE', 'studio/GameBox.html', 'docs/lesson.md', 'docs/blocks.md',
     'playcard/双区写卡演示.html', 'playcard/三连星.playbit.json',
     'playcard/基线五连.playbit.json', 'playcard/card.js',
     'studio/src/preview.wasm', 'studio/src/template.gba',
     'studio/src/bridge.wasm', 'studio/src/bridge.gba',
-    'sdk/cli.cjs', 'sdk/playbit.js', 'sdk/README.md', 'sdk/bridge.h',
+    'sdk/cli.cjs', 'sdk/playbit.js', 'sdk/README.md', 'sdk/bridge.h', 'sdk/blocks.h',
 ]
 examples = ['playcard/三连星.playbit.json', 'examples/消失的桥.playbit.json',
-            'examples/见光搭桥.playbit.json', 'examples/单词桥.playbit.json']
-intro = """PlayBit Studio 0.4.0 · 离线体验包
+            'examples/见光搭桥.playbit.json', 'examples/单词桥.playbit.json',
+            'examples/星光冲刺.playbit.json', 'examples/疾风信使.playbit.json']
+intro = """PlayBit Studio 0.5.0 · 离线体验包
 
 先完整解压，用电脑浏览器打开 studio/GameBox.html。无需网络、账号或开发环境。
+
+点「积木」使用示例，或打开 examples 下的星光冲刺和疾风信使，按「运行程序」试玩。
+点「掌机 OS」，方向键选择作品，Z 确认，X 返回，M 修改玩法。另存到版本后可回到 Studio 编辑。
+详见 docs/blocks.md。掌机 OS 在浏览器中模拟，不会写入掌机。
 
 打开「游戏库」选《消失的桥》。按 Z 开始，按 X 遮光，按住 → 到达红旗。
 过桥松开方向键，第二关起需要再次遮光。选择「实验」来预测判断结果。
@@ -25,7 +30,7 @@ intro = """PlayBit Studio 0.4.0 · 离线体验包
 点设备名切换到 PlayBit ONE 原型。所有传感器与卡片操作均为软件模拟。
 
 「打开工程」可载入 examples 下的工程、playcard 下的三连星工程、虚拟作品卡或本版 GBA。
-「带走作品」下载虚拟作品卡。工程和卡保留名称与版本，GBA 只恢复规则与图案。
+「带走作品」下载虚拟作品卡。工程和卡保留名称与版本，GBA 可恢复规则、积木与图案。
 课堂活动见 docs/lesson.md。双区恢复实验请打开 playcard/双区写卡演示.html。
 开发工具说明见 sdk/README.md。仅运行命令行工具需要 Node.js 20 或以上。
 

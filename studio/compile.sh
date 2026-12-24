@@ -21,7 +21,7 @@ b[0xbd]=(-sum(b[0xa0:0xbd])-25)&255
 Path(sys.argv[2]).write_bytes(b.ljust(32768,b'\xff'))
 PY
  clang --target=wasm32 -DPREVIEW -O3 -ffreestanding -fno-builtin -c "$source" -o "$t/preview.o"
- "$zig" wasm-ld --no-entry --export=begin --export=settings --export=frame --export=state --export-memory "$@" "$t/preview.o" -o "$preview"
+ "$zig" wasm-ld --no-entry --export=begin --export=triggered --export=settings --export=frame --export=state --export-memory "$@" "$t/preview.o" -o "$preview"
 }
 compile_game game.c template.gba preview.wasm GBXSC002 'STAR CATCH  SC26HB' --export=points
 compile_game bridge.c bridge.gba bridge.wasm PBXBR001 'LIGHT BRIDGEBR26HB' --export=ambient --export=phase --export=match --export=crossings --export=illuminate

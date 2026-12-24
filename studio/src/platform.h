@@ -17,7 +17,7 @@ u32* frame(int keys){
 }
 #else
 int main(void){
- for(int i=0;i<125;i++)config[i]=preset.data[i];
+ for(int i=0;i<PROGRAM_END;i++)config[i]=preset.data[i];
  DISP=0x80;seed=723;record=frames=clock=0;mode=INTRO;scene();
  int page=0,last=0;
  for(;;){

@@ -7,12 +7,12 @@ typedef unsigned char u8;
 #define DISP REG(0x4000000)
 #define LINE REG(0x4000006)
 #define KEYS REG(0x4000130)
-static u8 config[125];
+static u8 config[141];
 #ifdef PREVIEW
 static u16 PAL[256], screen[160*120];
 #else
 // Fixed-size parameter block for ROM export. The editor never changes machine code.
-const volatile struct {char magic[8]; u8 data[125];} preset={PB_MARKER,{PB_DEFAULTS}};
+const volatile struct {char magic[8]; u8 data[141];} preset={PB_MARKER,{PB_DEFAULTS}};
 
 #define PAL ((volatile u16 *)0x5000000)
 #endif

@@ -2,6 +2,7 @@
 #define PB_MARKER "GBXSC002"
 #define PB_DEFAULTS 3,100,25,36,100,0,0,[124]=5
 #include "runtime.h"
+#include "../../sdk/blocks.h"
 static int score,level,lives,ship,vx,shield,spawn,combo,burst,fx,fy,fc;
 typedef struct {int x,y,speed,kind;} Drop;
 static Drop drops[12];
@@ -45,7 +46,7 @@ static void craft(int x,int y,int fast){
 }
 static void reset(void){
  for(int i=0;i<12;i++) drops[i].kind=0;
- mode=PLAY;score=0;lives=config[0];level=1;shield=0;clock=spawn=burst=combo=vx=0;ship=120<<4;
+ mode=PLAY;score=0;lives=config[0];level=1;shield=0;clock=spawn=burst=combo=vx=0;ship=120<<4;start_blocks(&lives);
 }
 #include "make.h"
 int points(int streak,int threshold){return streak>=threshold?20:10;}
@@ -55,9 +56,10 @@ static void tick(int keys,int pressed){
  if(mode==INTRO||mode==OVER){ if(pressed&(A|START))reset();return; }
  if(pressed&START){mode=mode==PLAY?PAUSE:PLAY;return;}
  if(mode!=PLAY)return;
- clock++;if(shield>0)shield--;if(burst>0)burst--;
+ clock++;update_blocks();if(shield>0)shield--;if(burst>0)burst--;
  int dir=!!(keys&RIGHT)-!!(keys&LEFT);
  int goal=dir*percent(((keys&B)?72:44)*config[1]);
+ if(turbo)goal+=goal/2;
  vx+=(goal-vx)/2;ship+=vx;
  if(ship<14*16)ship=14*16;
  if(ship>226*16)ship=226*16;
@@ -77,12 +79,12 @@ static void tick(int keys,int pressed){
     combo++;score+=points(combo,config[124]);if(score>99990)score=99990;
     if(score>record)record=score;
     if(level<10&&score>=100*level)level++;
-    fc=CYAN;
-   }else if(!shield){lives--;combo=0;shield=75;fc=RED;}
+    fc=CYAN;dispatch(ON_SUCCESS,combo,&lives);
+   }else if(!shield){lives--;combo=0;shield=75;fc=RED;dispatch(ON_DAMAGE,combo,&lives);}
    else{p->kind=0;continue;}
    burst=16;fx=p->x;fy=y;p->kind=0;
    if(lives<=0){mode=OVER;return;}
-  }else if(y>167){if(p->kind==1)combo=0;p->kind=0;}
+  }else if(y>167){if(p->kind==1){dispatch(ON_SPECIAL,combo,&lives);combo=0;}p->kind=0;}
  }
 }
 static void render(int keys){
@@ -113,6 +115,7 @@ static void render(int keys){
  number(113,4,level,2,ICE);
  for(int i=0;i<config[0];i++)heart(222-(config[0]-1-i)*12,i<lives?RED:BLUE);
  for(int i=0;i<config[124];i++)box(141+i*6,8,4,3,combo>i?GOLD:BLUE);
+ draw_blocks(ship>>4,132);
  if(mode==PAUSE||mode==OVER)overlay(mode==PAUSE?t_pause:t_over);
 }
 #include "platform.h"

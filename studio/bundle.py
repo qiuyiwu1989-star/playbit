@@ -4,6 +4,7 @@ from pathlib import Path
 src = Path('src')
 html = (src/'ui.html').read_text()
 for name, filename in [
+    ('MAKER_CSS','maker.css'), ('BLOCK_JS','blocks.js'), ('OS_HTML','os.html'), ('OS_JS','os.js'),
     ('SDK_JS','../../sdk/playbit.js'), ('LESSON_JS','lessons.js'), ('PROJECT_JS','projects.js'), ('PROJECT_CSS','projects.css'),
     ('DEVICE_HTML','devices.html'), ('DEVICE_CSS','devices.css'),
     ('DEVICE_JS','devices.js'), ('PROFILES','devices.json'),

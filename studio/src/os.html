@@ -1,0 +1,29 @@
+<dialog id="os" aria-labelledby="osTitle">
+ <div class="row osHeader"><h2 id="osTitle">PlayBit OS <small>掌机原型</small></h2><button class="plain close" aria-label="返回 Studio">返回 Studio ×</button></div>
+ <div id="handheld">
+  <div class="osSide">
+   <div id="osPad"><button data-os="64" aria-label="上">▲</button><button data-os="32" aria-label="左">◀</button><button data-os="16" aria-label="右">▶</button><button data-os="128" aria-label="下">▼</button></div>
+   <button id="osHome">HOME</button>
+  </div>
+  <div id="osLCD">
+   <div id="launcher">
+    <div class="row osBar"><strong>PlayBit<span> OS</span></strong><span id="osCount"></span></div>
+    <div class="osTabs"><button id="osAll">作品</button><button id="osFav">收藏</button><button id="osPrefs">设置</button></div>
+    <div id="osShelf"></div>
+    <div id="prefs" hidden>
+     <label>模拟亮度 <output id="levelText"></output><input type="range" min="45" max="100" step="5" id="level"></label>
+     <button id="swapSkin"></button>
+    </div>
+    <div id="osLegend"></div>
+   </div>
+   <canvas hidden width="240" height="160" id="osGame" aria-label="独立试玩屏幕"></canvas>
+  </div>
+  <div class="osSide">
+   <button id="osMake">MAKE</button>
+   <div class="osAB"><button data-os="2">B</button><button data-os="1">A</button></div>
+   <button data-os="8">START</button>
+  </div>
+ </div>
+ <div id="osActions" class="row"><span id="osMessage" role="status"></span><div class="right"><button id="pin"></button><button id="osLaunch" class="primary"></button></div></div>
+ <p id="osGuide"></p>
+</dialog>

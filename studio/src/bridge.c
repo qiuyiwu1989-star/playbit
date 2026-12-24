@@ -2,6 +2,7 @@
 #define PB_MARKER "PBXBR001"
 #define PB_DEFAULTS 3,24,40,30,0,1,0,[124]=3
 #include "runtime.h"
+#include "../../sdk/blocks.h"
 #include "bridge_labels.h"
 #include "../../sdk/bridge.h"
 static Bridge game;
@@ -15,7 +16,7 @@ static void question(void){
  wind=0;
 }
 static void reset(void){
- mode=PLAY;clock=0;release=0;bridge_start(&game,rules());question();
+ mode=PLAY;clock=0;release=0;bridge_start(&game,rules());question();start_blocks(&game.lives);
 }
 #define PB_EDIT {0,1,124}
 #define PB_LIMITS {{1,5,1,3},{16,40,2,24},{1,5,1,3}}
@@ -36,7 +37,7 @@ static void tick(int keys,int pressed){
  if(mode==INTRO||mode==OVER){if(pressed&(A|START))reset();return;}
  if(pressed&START){mode=mode==PLAY?PAUSE:PLAY;return;}
  if(mode!=PLAY)return;
- clock++;
+ clock++;update_blocks();
  int light=game.light,answer=0,prev=game.crossed;
  if(config[4]==WORD){
   if((pressed&(A|B))==A||(pressed&(A|B))==B)answer=(pressed&answerKey)?1:-1;
@@ -49,7 +50,13 @@ static void tick(int keys,int pressed){
  }
  int direction=!!(keys&RIGHT)-!!(keys&LEFT);
  if(!direction)release=0;
- bridge_step(&game,rules(),(BridgeInput){release?0:direction,light,answer});
+ int previousPhase=game.phase;
+ BridgeRules r=rules();
+ if(turbo)r.speed+=r.speed/2;
+ bridge_step(&game,r,(BridgeInput){release?0:direction,light,answer});
+ if(prev!=game.crossed)dispatch(ON_SUCCESS,game.crossed,&game.lives);
+ if(previousPhase!=FALLING&&game.phase==FALLING)dispatch(ON_DAMAGE,game.crossed,&game.lives);
+ if(previousPhase!=OPEN&&game.phase==OPEN)dispatch(ON_SPECIAL,game.crossed,&game.lives);
  if(game.phase==FALLING||prev!=game.crossed)release=1;
  if(game.crossed>record)record=game.crossed;
  if(game.phase==WON||game.phase==LOST)mode=OVER;
@@ -123,6 +130,7 @@ static void render(int keys){
  if(mode==PAUSE||mode==OVER){
   overlay(mode==PAUSE?t_pause:game.phase==WON?t_win:t_over);return;
  }
+ draw_blocks(game.x16>>4,100);
  if(fall)prompt(t_miss,51);
  else if(t==WORD&&!open)quiz();
  else{

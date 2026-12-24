@@ -12,6 +12,7 @@ node playcard/build.cjs
 if [ "${1:-}" = "--browser" ]; then
   bash sdk/test.sh
   node studio/tests/bridge.cjs
+  node studio/tests/maker.cjs
   node studio/tests/studio.cjs
   node studio/tests/projects.cjs
   node playcard/browser.cjs

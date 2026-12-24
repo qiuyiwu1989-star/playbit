@@ -8,7 +8,7 @@ playbit new bridge "$d/a.json"
 playbit set "$d/a.json" "$d/b.json" trigger=1 threshold=55 goal=5
 playbit new quiz "$d/c.json"
 playbit new star "$d/star.json"
-playbit check "$d"/*.json playcard/*.json
+playbit check "$d"/*.json playcard/*.json examples/*.json
 playbit card "$d/b.json" "$d/card.pbc"
 playbit extract "$d/card.pbc" "$d/from-card.json"
 playbit build "$d/from-card.json" "$d/demo.gba"

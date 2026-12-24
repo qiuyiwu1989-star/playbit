@@ -50,3 +50,17 @@ node sdk/cli.cjs sd shade.json test-card
 [playbit.js](playbit.js) 由 Studio 和命令行共用，负责工程解析、参数范围、规则测试和可执行模板打包。工程内不加载脚本。内容指纹只用于区分版本。
 
 [bridge.h](bridge.h) 是独立的 C 规则示例。用 bridge_start 初始化，按每秒 60 次传入移动方向、标准化光线和答题结果，读取阶段、位置、生命与通过次数。设备驱动应先完成传感器校准与按键处理。参考 [bridge.c](../studio/src/bridge.c) 和[无界面测试](../studio/tests/bridge.c)。新增完整游戏目前仍需注册模板、绑定界面和重新构建工作室。
+
+## 积木规则和兼容性
+
+无积木的工程沿用 `playbit-project/0.1`。含积木的工程使用 `playbit-project/0.2`，新增有序的 blocks 数组，参见[星光冲刺](../examples/星光冲刺.playbit.json)。只升级 Studio 即可读取旧版 JSON 和作品卡。旧版 Studio 无法读取含积木的工程。GBA 取回仅支持与工作室当前构建匹配的可执行模板。
+
+每条规则有五个可读字段，编码后为四字节，最多四条。第一个字节为事件，第二个字节合并条件与条件值，第三、四字节为动作和值。配置前 125 字节保持旧布局。GBA 固定预留后续 16 字节，空位以零填充，工程指纹和文件名只计算实际使用的配置字节。计分和搭桥测试仍校验基础规则。积木顺序、时机和作用另有 C 和浏览器测试。
+
+| 字段 | 定义 |
+| --- | --- |
+| when | start 游戏开始，success 接星或到达旗帜，damage 受伤，special 漏接或桥出现 |
+| if 和 limit | always 取 0，livesAtMost 或 progressAtLeast 取 1 到 5 |
+| do 和 value | heal 取 1，boost 为 1 到 5 秒，spark 为金、冰蓝、粉三色之一，依次取 1、2、3 |
+
+[sdk/blocks.h](blocks.h) 在实际游戏中执行规则。每个事件最多扫描四行，不能运行任意脚本。显示设置、收藏和当前局进度不写入 GBA。
