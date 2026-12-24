@@ -9,7 +9,17 @@ function fresh(title='星际接球员',template=STAR){
 let meta=read('meta',null)||fresh();
 meta.template??=STAR;
 cfg=upgrade(cfg);
-versions=versions.map(v=>({...v,cfg:upgrade(v.cfg)}));
+versions=versions.map(v=>{
+ const data=upgrade(v.cfg);
+ // Before 0.8 a draft rename could also change the last checkpoint's metadata.
+ // Only recover titles that match both the saved version label and its fingerprint.
+ const suffix=' · v'+v.meta?.revision;
+ if(v.meta&&v.name?.endsWith(suffix)){
+  const title=v.name.slice(0,-suffix.length);
+  if(title!==v.meta.title&&fingerprint(title,data)===v.meta.content)return {...v,cfg:data,meta:{...v.meta,title}};
+ }
+ return {...v,cfg:data};
+});
 function snapshot(){
  const content=fingerprint(meta.title,cfg);
  if(meta.content===content)return {...meta};
@@ -22,7 +32,7 @@ function checkpoint(){
  const arr=versions.filter(v=>v.meta?.id!==next.id||v.meta.content!==next.content||v.meta.revision!==next.revision);
  arr.unshift({name:next.title+' · v'+next.revision,meta:next,cfg:cfg.slice(),time:new Date().toLocaleString('zh-CN',{hour12:false})});
  if(!write('versions',arr)){notify('无法保留本机版本，请先保存工程文件');return false}
- versions=arr;meta=next;write('meta',meta);historyList();return true;
+ versions=arr;meta={...next};write('meta',meta);historyList();return true;
 }
 function replaceDraft(next){
  if(!checkpoint())return;
@@ -39,7 +49,8 @@ function compare(other){
  indices.forEach((k,i)=>{if(other[k]!==cfg[k])diff.push(current().fields[i][0]+' '+other[k]+' → '+cfg[k])});
  if(isMaze()&&other.slice(141,201).join()!==cfg.slice(141,201).join())diff.push('地图');
  if(isMaze()&&other.slice(201).join()!==cfg.slice(201).join())diff.push('第二帧');
- if(other.slice(125,141).join()!==cfg.slice(125,141).join())diff.push('积木程序');
+ if(isBridge()&&other.slice(141).join()!==cfg.slice(141).join())diff.push('题库');
+ if(JSON.stringify(rowsOf(other))!==JSON.stringify(rowsOf(cfg)))diff.push('积木程序');
  if(other[5]!==cfg[5])diff.push('配色');
  if(other.slice(6,124).some((n,i)=>n!==cfg[i+6]))diff.push('角色');
  return diff.length?'与当前相比 · '+diff.join('、'):'玩法与画面相同';

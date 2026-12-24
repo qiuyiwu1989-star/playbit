@@ -1,0 +1,17 @@
+#bankBar{margin:15px 0;padding:12px 14px;border-radius:12px;color:#5133b5;background:#f1edff;font-weight:600}
+#bankBar[hidden]{display:none}
+#bank{width:min(1000px,95vw);padding:25px}
+#bankGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:20px}
+#bank button,#bankEdit{padding:8px 12px;font-size:13px}#bank button.close{font-size:24px}
+.bankTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#bankRevert,#bankApply{margin-left:auto}
+.bankRow{display:grid;grid-template-columns:1.7fr 1fr 1fr 30px;align-items:end;gap:7px;margin-bottom:12px}
+.bankRow input,#bank textarea{font:inherit;color:var(--ink);width:100%;background:#fcfcff;border:1px solid #d7d6e6;border-radius:9px;padding:9px}
+.bankRow label{display:block;font-size:13px;min-width:0;color:var(--muted)}.bankRow label:nth-child(2){color:#147258}
+.bankRow input{margin-top:6px;color:var(--ink);font-size:14px}.bankRow:focus-within input{border-color:#9f88f1;background:#f5f2ff}
+#bank .bankRow button{padding:8px 0}
+#bankScreen{width:100%;display:block;image-rendering:pixelated;margin:10px 0;border-radius:12px;background:#17153a}
+#bankKey{color:#5133b5;font-weight:600}#bankStatus{margin:16px 0;color:#9a4200;line-height:1.6}
+#bank .tip,#bankPaste{font-size:13px;color:var(--muted);line-height:1.65}
+#bankPaste{margin:16px 0}#bankPaste summary{cursor:pointer;color:#5844bb}#bank textarea{margin-bottom:8px}
+@media(max-width:740px){#bank{padding:14px}#bankGrid{grid-template-columns:minmax(0,1fr);gap:8px}.bankRow{grid-template-columns:1fr 1fr 28px}.bankRow label:first-child{grid-column:1/-1}#bankScreen{max-width:360px}#bankRevert{margin-left:0}#bank button{padding:8px}}

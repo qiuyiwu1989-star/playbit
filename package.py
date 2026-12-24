@@ -15,12 +15,12 @@ files = [
     'studio/src/preview.wasm', 'studio/src/template.gba',
     'studio/src/maze.wasm', 'studio/src/maze.gba',
     'studio/src/bridge.wasm', 'studio/src/bridge.gba',
-    'sdk/cli.cjs', 'sdk/web.js', 'docs/lab.md', 'sdk/playbit.js', 'sdk/README.md', 'sdk/bridge.h', 'sdk/blocks.h',
+    'sdk/cli.cjs', 'sdk/web.js', 'docs/lab.md', 'docs/quiz.md', 'sdk/playbit.js', 'sdk/README.md', 'sdk/bridge.h', 'sdk/blocks.h',
 ]
 examples = ['playcard/三连星.playbit.json', 'examples/消失的桥.playbit.json',
             'examples/见光搭桥.playbit.json', 'examples/单词桥.playbit.json',
             'examples/星光冲刺.playbit.json', 'examples/疾风信使.playbit.json',
-            'examples/晶洞探险.playbit.json']
+            'examples/晶洞探险.playbit.json','examples/自然探秘桥.playbit.json']
 def cover(example):
     data = run(['node','studio/cover.cjs',example],cwd=root,capture_output=True,check=True).stdout
     assert len(data)==240*160*4
@@ -37,7 +37,7 @@ def portal(pictures, studio):
         ('三连星','第三颗星能得多少分？'),('消失的桥','按 B 遮光，再向右走。'),
         ('单词桥','选对英文，给信使搭桥。'),('晶洞探险','找一条绕过尖刺的路线。'),
         ('星光冲刺','看看积木怎样改变接球。'),('疾风信使','观察桥出现时的变化。'),
-        ('见光搭桥','对照遮光版，找出相反的条件。')]:
+        ('见光搭桥','对照遮光版，找出相反的条件。'),('自然探秘桥','看自然常识题，选对答案再过桥。')]:
         href=('web/' if studio else '')+name+'/index.html'
         games.append(f'<article><a href="{href}"><img alt="" src="data:image/png;base64,{pictures[name]}"><h3><span>试玩 →</span>{name}</h3><p>{hint}</p></a></article>')
     values = {
@@ -52,12 +52,13 @@ def portal(pictures, studio):
     assert '@@' not in page
     return page
 
-intro = """PlayBit Studio 0.7.0 · 离线体验包
+intro = """PlayBit Studio 0.8.0 · 离线体验包
 
 先完整解压，用浏览器打开 index.html。无需网络、账号或开发环境。
 
+想自己出题可打开 examples/自然探秘桥.playbit.json，点「编辑题库」。详见 docs/quiz.md。
 进入「创作中心」选挑战课，在作品架请同桌试玩，再到「分享网页」导出 index.html。
-web/index.html 是独立作品展，web 内七个子目录各自可单独展示。上课与部署详见 docs/lab.md。
+web/index.html 是独立作品展，web 内八个子目录各自可单独展示。上课与部署详见 docs/lab.md。
 
 在「游戏库」选《晶洞探险》，先试「演示通关」，再点「空白」画地图，到「画面」编辑两个走路姿势。
 方向键移动，按住 X 冲刺，收齐水晶后进入出口。详见 docs/cavern.md。

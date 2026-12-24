@@ -3,7 +3,7 @@
 function playInstructions(template,data){
  if(template==='cavern@1')return '方向键移动，收齐水晶后走到出口。'+(data[4]?'按住 B 冲刺。':'');
  if(template==='starcatch@2')return '左右移动接住星星，避开陨石。按住 B 加速。';
- if(data[4]===2)return '用 A 或 B 选出正确单词，答对后向右走到旗帜。';
+ if(data[4]===2)return '用 A 或 B 选出正确答案，答对后向右走到旗帜。';
  return '按 B '+(data[4]?'照亮':'遮光')+'搭桥，按住右键过桥。下一关再按 B。';
 }
 function playStandalone(wasm,settings){
@@ -61,6 +61,15 @@ function playStandalone(wasm,settings){
 function gamePage(sdk,project,description,license){
  const {meta,cfg}=sdk.parseProject(JSON.stringify(project)),t=sdk.templates[meta.template];
  sdk.playable(t,cfg);
+ // The public game only needs the visible pixels, never editable text or dormant rows.
+ if(cfg.length===sdk.bankSize){
+  if(cfg[4]!==2)cfg.length=141;
+  else{
+   const visible=Math.min(cfg[141],cfg[124]);
+   for(let i=0;i<visible;i++)cfg.fill(0,142+i*768,270+i*768);
+   cfg.fill(0,142+visible*768);
+  }
+ }
  const help=playInstructions(meta.template,cfg);
  const text=description.trim()||help;
  for(const value of [meta.title,text]){

@@ -7,6 +7,7 @@ html = (src/'ui.html').read_text()
 license_text = '\n'.join(Path('..',name).read_text() for name in ('NOTICE','LICENSE'))
 html = html.replace('@@LICENSE@@', json.dumps(license_text))
 for name, filename in [
+    ('GALLERY_JS','gallery.js'),('BANK_JS','bank.js'),('BANK_CSS','bank.css'),('BANK_HTML','bank.html'),
     ('WEB_JS','../../sdk/web.js'), ('HUB_HTML','hub.html'), ('HUB_JS','hub.js'), ('HUB_CSS','hub.css'),
     ('CAVERN_JS','cavern.js'),('CAVERN_CSS','cavern.css'),
     ('MAKER_CSS','maker.css'), ('BLOCK_JS','blocks.js'), ('OS_HTML','os.html'), ('OS_JS','os.js'),

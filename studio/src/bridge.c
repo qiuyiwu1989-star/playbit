@@ -1,4 +1,6 @@
 // Lantern courier. The same logic drives the handheld and the live light simulator.
+// Quiz bank: count, then five fixed records (128 UTF-8 bytes + 640 bitmap bytes).
+#define PB_SIZE (142+5*768)
 #define PB_MARKER "PBXBR001"
 #define PB_DEFAULTS 3,24,40,30,0,1,0,[124]=3
 #include "runtime.h"
@@ -24,6 +26,11 @@ static void reset(void){
 #include "make.h"
 #ifdef PREVIEW
 int match(int trigger,int threshold,int light,int answer){return bridge_match(trigger,threshold,light,answer);}
+void preview_question(int index){
+ if(index<0||index>=5)return;
+ reset();
+ for(int i=0;i<index;i++){game.crossed++;question();}
+}
 int ambient(void){return game.light;}
 int phase(void){return game.phase;}
 int crossings(void){return game.crossed;}
@@ -86,7 +93,30 @@ static void courier(int x,int y,int walking){
   if(c)box(x-13+2*k,y-18+2*j-(!config[6]&&walking&&j==8&&((frames&8)?k<6:k>6)),2,2,ink[c]);
  }
 }
+static int bank_size(void){
+ return config[4]==WORD&&config[141]>=3&&config[141]<=5?config[141]:0;
+}
+static int bank_index(void){
+ int n=game.crossed,count=bank_size();
+ return count&&n>=count?n-count:n;
+}
+static void text_row(const u8 *bits,int x,int y,int width,int color){
+ for(int j=0;j<16;j++)
+  for(int k=0;k<width;k++)
+   if(bits[(j*width+k)>>3]&(128>>(k&7)))dot(x+k,y+j,color);
+}
+static void custom_quiz(void){
+ const u8 *bits=config+142+768*bank_index()+128;
+ box(34,22,172,22,INK);text_row(bits,40,25,160,CREAM);
+ for(int i=0;i<2;i++){
+  int x=7+i*115;
+  box(x,49,111,24,INK);box(x+3,52,18,18,i?VIOLET:RED);
+  label(i?t_b:t_a,x+12,56,WHITE);
+  text_row(bits+320+(answerKey==(i?B:A)?0:160),x+26,53,80,WHITE);
+ }
+}
 static void quiz(void){
+ if(bank_size()){custom_quiz();return;}
  static const u8 *const nouns[]={t_moon,t_tree,t_sun,t_fish,t_water};
  static const u8 *const names[]={t_moon_en,t_tree_en,t_sun_en,t_fish_en,t_water_en};
  int n=game.crossed;
@@ -118,15 +148,21 @@ static void render(int keys){
  int t=config[4];
  if(intro){
   box(54,11,132,52,INK);line(54,11,132,GOLD);
-  label(t_bridge,120,18,WHITE);label(t==WORD?t_quiz:t==LIGHT?t_bright:t_shade,120,44,ICE);
+  label(t_bridge,120,18,WHITE);if(bank_size())label(t_gate,120,44,ICE);else label(t==WORD?t_quiz:t==LIGHT?t_bright:t_shade,120,44,ICE);
   prompt(t_start,75);
-  box(52,129,136,20,INK);label(t==WORD?t_quiz_tip:t==LIGHT?t_bright_tip:t_shade_tip,120,133,CREAM);
+  box(52,129,136,20,INK);if(bank_size()){
+   label(t_a,103,134,PINK);label(t_b,137,134,ICE);
+   for(int j=0;j<10;j++)dot(123-(j>>1),134+j,WHITE);
+  }else label(t==WORD?t_quiz_tip:t==LIGHT?t_bright_tip:t_shade_tip,120,133,CREAM);
   return;
  }
  box(0,0,240,18,INK);
  for(int i=0;i<config[124];i++)box(8+i*11,5,8,8,i<game.crossed?GOLD:BLUE);
  for(int i=0;i<config[0];i++)heart(222-i*12,i<game.lives?RED:BLUE);
- label(t==WORD?t_quiz:t==LIGHT?t_bright:t_shade,120,3,WHITE);
+ if(bank_size()){
+  number(103,4,game.crossed+1,1,CREAM);number(130,4,config[124],1,WHITE);
+  for(int j=0;j<10;j++)dot(121-(j>>1),4+j,ICE);
+ }else label(t==WORD?t_quiz:t==LIGHT?t_bright:t_shade,120,3,WHITE);
  if(mode==PAUSE||mode==OVER){
   overlay(mode==PAUSE?t_pause:game.phase==WON?t_win:t_over);return;
  }

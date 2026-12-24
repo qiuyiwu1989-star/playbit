@@ -24,5 +24,5 @@ PY
  "$zig" wasm-ld --no-entry --export=begin --export=triggered --export=settings --export=frame --export=state --export-memory "$@" "$t/preview.o" -o "$preview"
 }
 compile_game game.c template.gba preview.wasm GBXSC002 'STAR CATCH  SC26HB' --export=points
-compile_game bridge.c bridge.gba bridge.wasm PBXBR001 'LIGHT BRIDGEBR26HB' --export=ambient --export=phase --export=match --export=crossings --export=illuminate
+compile_game bridge.c bridge.gba bridge.wasm PBXBR001 'LIGHT BRIDGEBR26HB' --export=preview_question --export=ambient --export=phase --export=match --export=crossings --export=illuminate
 compile_game maze.c maze.gba maze.wasm PBXMA001 'CRYSTAL CAVEMZ26HB' --export=location --export=crystals --export=victory --export=gait

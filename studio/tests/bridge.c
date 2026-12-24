@@ -30,6 +30,19 @@ int main(void){
   hit(answerKey);assert(game.phase==OPEN);walk(126);
  }
  assert(game.crossed==5&&game.phase==WON);
+ config[141]=3;reset();
+ for(int i=0;i<5;i++){
+  assert(bank_size()==3&&bank_index()==i%3);
+  const int offset=142+bank_index()*768+128;
+  config[offset]=128;config[offset+320]=128;config[offset+480]=64;
+  buf=screen;custom_quiz();
+  assert((screen[25*120+20]&255)==CREAM);
+  assert(((screen[53*120+16]>>8)&255)==(answerKey==A?WHITE:INK));
+  assert((screen[53*120+74]&255)==(answerKey==B?WHITE:INK));
+  hit(answerKey);walk(126);
+ }
+ assert(game.phase==WON);
+ config[141]=6;assert(!bank_size());config[141]=0;
  config[0]=1;reset();walk(100);assert(game.phase==LOST&&mode==OVER);
  const u8 script[]={ON_SPECIAL,0,BOOST,2,ON_DAMAGE,1,HEAL,1,ON_SUCCESS,6,SPARK,3};
  for(int i=0;i<12;i++)config[125+i]=script[i];

@@ -24,6 +24,13 @@
   <section id="shelf" hidden>
    <div class="hubLine"><h2>本机作品架</h2><button id="keep" class="primary">收录当前版本</button></div>
    <p class="hubTip">把屏幕交给同桌，点「试玩」收集一条建议。点「接着改」后保存新版，旧版和建议会留在这里。</p>
+   <details id="curate"><summary>办一场作品展　<span id="chosen"></span></summary>
+    <p>在下方勾选 1 至 8 个版本，按勾选顺序排列。展页包含游戏和标题。建议先试玩并检查全部关卡、题目和图案。</p>
+    <label for="exhibitName">作品展名称</label><input id="exhibitName" maxlength="32" value="我们班的游戏实验室">
+    <label class="hubCheck"><input type="checkbox" id="approveShow">已确认展名、内容和展示授权，不含个人信息</label>
+    <div class="hubActions"><button id="testShow">预览作品展</button><button id="exportShow" class="primary" disabled>导出展页 index.html</button><button id="emptyShow">取消全选</button></div>
+    <p>网页仅保存到本机。需要放到超能同学时，按「分享网页」的步骤部署和导入链接。</p>
+   </details>
    <div id="works" class="hubGrid"></div>
    <button id="moreWorks">显示更多版本</button>
   </section>

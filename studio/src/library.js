@@ -77,6 +77,9 @@ $('#bright').onclick=()=>illuminate(100);
 function describe(){
  const bridge=isBridge(),quiz=bridge&&cfg[4]===2;
  $('#lightLab').hidden=!bridge||quiz;
+ $('#bankBar').hidden=!quiz;
+ $('#bankLabel').textContent=cfg[141]?cfg[141]+' 道自编题':'内置单词';
+ $('#bankEdit').textContent=cfg[141]?'编辑题库':'自己出题';
  $('#p4').parentElement.hidden=bridge;
  $('#p2').parentElement.hidden=$('#p3').parentElement.hidden=quiz;
  if(isMaze()){
@@ -90,7 +93,7 @@ function describe(){
   return;
  }
  const [,r,a,b]=bindings().map(keyName);
- $('#scoreHint').textContent=quiz?'按 '+a+' 开始，按 '+a+' 或 '+b+' 选择对应英文。答对后按 '+r+' 走到旗帜，选错扣一颗心。':
+ $('#scoreHint').textContent=quiz?'按 '+a+' 开始，按 '+a+' 或 '+b+' 选择答案。答对后按 '+r+' 走到旗帜，选错扣一颗心。':
   '亮度 '+(cfg[4]?'≥':'≤')+' '+cfg[2]+'% 时搭桥。按 '+a+' 开始，按 '+b+(cfg[4]?' 照亮':' 遮光')+'，按 '+r+' 过桥。第二关起光线会变化，可再按 '+b+'。';
  liveLight();
 }
@@ -121,7 +124,8 @@ function recoverRom(data){
  for(const [key,t] of Object.entries(templates)){
   if(data.length!==t.rom.length||!t.rom.every((v,i)=>(i>=t.offset&&i<t.offset+(t.size||141))||v===data[i]))continue;
   const values=Array.from(data.slice(t.offset,t.offset+(t.size||141)));
-  while(key!==MAZE&&values.length>125&&values.slice(-4).every(x=>x===0))values.length-=4;
+  if(key===BRIDGE&&!values.slice(141).some(Boolean))values.length=141;
+  while(key!==MAZE&&values.length<=141&&values.length>125&&values.slice(-4).every(x=>x===0))values.length-=4;
   validateConfig(t,values);
   return {cfg:values,meta:fresh(t.title+'副本',key)};
  }

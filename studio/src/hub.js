@@ -16,7 +16,7 @@
   }],
   ['奖励连击',STAR,'art','画一艘新飞船，把连击翻倍改成 3 颗。漏接一次后再试。',()=>cfg[6]&&differ(cfg.slice(7,124),defaults.slice(7,124))&&cfg[124]===3],
   ['让光搭桥',BRIDGE,'rules','切换为见光，阈值设为 40%。依次预测 35%、40%、45% 时的结果。',()=>cfg[4]===1&&cfg[2]===40],
-  ['单词也能搭桥',BRIDGE,'rules','用单词代替光线，把过桥目标设成 5 次。向同桌解释答错会怎样。',()=>cfg[4]===2&&cfg[124]===5],
+  ['单词也能搭桥',BRIDGE,'rules','选单词，自编三道题或把内置题目标设成 5 次。让同桌试玩。',()=>cfg[4]===2&&(cfg[141]?cfg[141]===cfg[124]:cfg[124]===5)],
   ['设计一条安全路线',MAZE,'map','改地图，加一颗水晶。让探险员能避开所有尖刺，收齐水晶到出口。',()=>inspectMap(cfg).gems>inspectMap(current().defaults).gems&&safeRoute(cfg).length>0],
   ['让同桌来测试',null,'versions','在作品架试玩并记录建议。改一处玩法或画面，再用 30 秒讲清改动。',revised]
  ];
@@ -102,6 +102,29 @@
   if(e.target.textContent==='清空课堂记录'){e.target.textContent='确认清除本机全部进度、观察和建议';return}
   if(save(empty())){lab();message('本机课堂记录已清空，作品和版本保留。')}
  };
+ const selection=new Map();
+ function updateSelection(){
+  $('#chosen').textContent='已选 '+selection.size+' / 8';
+  $('#approveShow').checked=false;$('#exportShow').disabled=true;
+ }
+ $('#exhibitName').oninput=updateSelection;
+ $('#approveShow').onchange=()=>$('#exportShow').disabled=!selection.size||!$('#approveShow').checked;
+ $('#emptyShow').onclick=()=>{selection.clear();updateSelection();shelf()};
+ function exhibit(publish){
+  if(publish&&!$('#approveShow').checked)return;
+  try{
+   const html=galleryPage($('#exhibitName').value.trim(),Array.from(selection.values()));
+   if(publish){
+    downloadBytes('index.html',html);
+    message('请保存到单独文件夹。展页可离线打开，未上传到社区。');
+   }else{
+    returnTo='shelf';trialVersion=null;show('trial');$('#feedbackForm').hidden=true;
+    $('#webPlayer').srcdoc=html;$('#webPlayer').focus();
+   }
+  }catch(e){message(e.message)}
+ }
+ $('#testShow').onclick=()=>exhibit(false);
+ $('#exportShow').onclick=()=>exhibit(true);
  function shelf(){
   $('#works').replaceChildren();
   const list=[{meta:snapshot(),cfg,draft:true},...versions.filter(v=>v.meta)];
@@ -116,6 +139,20 @@
     preview('shelf',encode({...m,template},item.cfg),'',m);
    },true);
    button(el,'接着改',()=>item.draft?hub.close():load(item));
+   const label=document.createElement('label'),box=document.createElement('input'),id=key(m);
+   label.className='exhibitChoice';box.type='checkbox';box.checked=selection.has(id);
+   box.onchange=()=>{
+    try{
+     if(box.checked){
+      ensure(selection.size<8,'每场展览最多 8 个版本');
+      const project=encode({...m,template},item.cfg);
+      playable(templates[template],item.cfg);
+      selection.set(id,{project,thumb:canvas.toDataURL('image/png')});
+     }else selection.delete(id);
+     $('#curate').open=true;message('');updateSelection();shelf();
+    }catch(e){box.checked=false;message(e.message)}
+   };
+   label.append(box,' 加入作品展');el.append(label);
   }
   $('#moreWorks').hidden=limit>=list.length;
  }
@@ -166,6 +203,7 @@
  for(const b of all('[data-hub]'))b.onclick=()=>show(b.dataset.hub);
  hub.addEventListener('close',()=>$('#webPlayer').removeAttribute('srcdoc'));
  $('#hubOpen').onclick=()=>{
+  selection.clear();updateSelection();$('#curate').open=false;
   $('#intro').value='';resetReview();limit=9;show('lab');openSettings(hub);hub.scrollTop=0;
  };
  if(location.hash==='#lab')$('#hubOpen').click();

@@ -95,6 +95,7 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 @@MAKER_CSS@@
 @@CAVERN_CSS@@
 @@HUB_CSS@@
+@@BANK_CSS@@
 </style>
 <body>
 <header><nav><div class="left"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#6a4ade"/><path fill="white" d="M9 9h18v3h3v15h-6v-3H12v3H6V12h3z"/><path fill="#6747dc" d="M12 13h3v3h3v3h-3v3h-3v-3H9v-3h3zm12 1h3v3h-3zm-4 4h3v3h-3z"/></svg><div>Play<span>Bit</span></div></div><div class="divider"></div><span class="sub">Studio</span></div>
@@ -103,6 +104,7 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 @@LIBRARY_HTML@@
 @@OS_HTML@@
 @@HUB_HTML@@
+@@BANK_HTML@@
 <main>
 <div class="project row"><div class="left"><div class="cover"><svg viewBox="0 0 42 42"><path fill="#aff" d="M5 9h3v3H5zm27 4h3v3h-3zM8 28h3v3H8z"/><path fill="#ff9b55" d="M16 25h10v7h-3v5h-4v-5h-3z"/><path fill="white" d="M19 5h4v4h3v9h4v4h3v5H9v-5h3v-4h4V9h3z"/><path fill="#32befc" d="M18 13h6v7h-6z"/><path fill="#ff557a" d="M9 22h6v5H9zm18 0h6v5h-6z"/></svg></div><h1><input id="projectName" value="星际接球员" maxlength="20" title="点击修改作品名称" aria-label="作品名称"></h1><span class="badge">GBA</span><span id="saveState" class="muted"></span></div>
 <div class="right"><input type="file" accept=".json,.pbc,.gba,application/json" hidden id="fileInput">
@@ -133,6 +135,7 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 <aside class="panel editor">
 <div class="tabbar"><button data-tab="rules" class="active" data-i="sliders">玩法</button><button data-tab="map" hidden>地图</button><button data-tab="blocks">积木</button><button data-tab="art" data-i="brush">画面</button><button data-tab="lesson" data-i="info">实验</button><button data-tab="versions" data-i="history">版本</button></div>
 <section id="rules"><div id="presetTitle" class="section">难度预设</div><div class="presets"><button>轻松</button><button>标准</button><button>挑战</button></div>
+<div id="bankBar" hidden class="row"><span id="bankLabel"></span><button id="bankEdit">自己出题</button></div>
 <div id="lightLab" hidden>
  <label for="light" class="row">模拟光线 <output id="reading"></output></label>
  <input type="range" min="0" max="100" step="5" id="light">
@@ -279,7 +282,7 @@ $('#focus').onclick=()=>focusScreen(!document.body.classList.contains('focus'));
 $('#screen').onclick=()=>{if(lastState!==4)tap|=8};
 
 document.addEventListener('keydown',e=>{
- if($('#hub').open||$('#os').open||e.target.tagName==='SELECT')return;
+ if($('#bank').open||$('#hub').open||$('#os').open||e.target.tagName==='SELECT')return;
  if($('#profiles').open||$('#library').open||$('#exchange').open||e.target.id==='projectName')return;
  if($('#keyDialog').open)return handleMapping(e);
  if(e.code==='Escape'&&lastState===4){$('#make').click();return}
@@ -366,5 +369,7 @@ $('#export').onclick=()=>{
 selectDevice(profile);initializeGames();refresh();historyList();
 const engineLicense=@@LICENSE@@;
 @@WEB_JS@@
+@@BANK_JS@@
+@@GALLERY_JS@@
 @@HUB_JS@@
 </script></body></html>

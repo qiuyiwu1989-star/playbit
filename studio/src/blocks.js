@@ -8,7 +8,7 @@ function commitBlocks(rows,record=true){
  if(rows.length>4)return;
  const scroll=$('#chains').scrollTop;
  const next=cfg.slice(0,125).concat(rows.flat());
- if(isMaze())next.push(...Array(141-next.length).fill(0),...cfg.slice(141));
+ if(cfg.length>141)next.push(...Array(141-next.length).fill(0),...cfg.slice(141));
  validateConfig(current(),next);
  if(record){
   blockUndo.push(rowsOf(cfg));

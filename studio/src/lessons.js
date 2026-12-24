@@ -12,9 +12,9 @@ function lesson(){
   label:text,value:bridge?(core.match(cfg[4],cfg[2],light,answer)?'搭桥':'不搭桥'):scoreTests(cfg[124])[i].expectedScore+' 分'
  }));
  $('#lessonTopic').textContent=bridge?(quiz?'换一个输入':'刚好等于阈值时'):'第三颗星的分数';
- $('#lessonRule').textContent=bridge?(quiz?'新一关开始时，只有选中正确单词才能搭桥。':'新一关开始时，亮度 '+(cfg[4]?'≥':'≤')+' '+cfg[2]+'% 就能搭桥。这里先观察触发的一刻。'):'每颗星 10 分。从连续接到的第 '+cfg[124]+' 颗起，每颗 20 分。漏接会清空连击。';
+ $('#lessonRule').textContent=bridge?(quiz?'新一关开始时，只有选中正确答案才能搭桥。':'新一关开始时，亮度 '+(cfg[4]?'≥':'≤')+' '+cfg[2]+'% 就能搭桥。这里先观察触发的一刻。'):'每颗星 10 分。从连续接到的第 '+cfg[124]+' 颗起，每颗 20 分。漏接会清空连击。';
  const target=bridge?1:0;
- $('#question').textContent=bridge?(quiz?'还没选择单词，桥会出现吗？':'亮度正好是 '+cfg[2]+'%，会怎样？'):'连续接到三颗星，一共多少分？';
+ $('#question').textContent=bridge?(quiz?'还没选择答案，桥会出现吗？':'亮度正好是 '+cfg[2]+'%，会怎样？'):'连续接到三颗星，一共多少分？';
  const options=bridge?['搭桥','不搭桥']:['30 分','40 分','50 分'];
  for(const value of options){
   const b=document.createElement('button');b.textContent=value;

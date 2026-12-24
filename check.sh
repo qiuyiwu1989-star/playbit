@@ -21,5 +21,7 @@ if [ "${1:-}" = "--browser" ]; then
   node studio/tests/studio.cjs
   node studio/tests/projects.cjs
   node studio/tests/hub.cjs
+  node studio/tests/bank.cjs
+  node studio/tests/gallery.cjs
   node playcard/browser.cjs
 fi

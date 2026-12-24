@@ -1,0 +1,23 @@
+<dialog id="bank" aria-labelledby="bankTitle">
+ <div class="row"><h2 id="bankTitle">出题工作台</h2><button class="close plain" aria-label="取消编辑">×</button></div>
+ <p class="tip">每题填一项正确答案和一项干扰项。游戏会安排 A、B 的位置。应用后自动把过桥目标设为题数。</p>
+ <div class="bankTools"><b>从示例开始</b><button data-bank="math">口算</button><button data-bank="nature">自然</button><button data-bank="words">英语</button><button id="bankRevert">撤销编辑</button></div>
+ <div id="bankGrid">
+  <div>
+   <div id="bankRows"></div>
+   <button id="bankAdd">＋ 添加题目</button>
+   <details id="bankPaste"><summary>从表格粘贴</summary>
+    <p>复制 3 至 5 行，不含表头。每行三列，依次为题干、正确答案、干扰项，用制表符分隔。</p>
+    <textarea aria-label="三列题目" rows="4" placeholder="在这里粘贴表格"></textarea>
+    <button id="bankRead">替换编辑区</button>
+   </details>
+  </div>
+  <div>
+   <div class="row"><strong>掌机实景</strong><span id="bankPos"></span></div>
+   <canvas id="bankScreen" width="240" height="160" aria-label="当前题目在掌机上的实际显示"></canvas>
+   <p id="bankKey"></p><p class="tip">选中左侧任意输入框查看该题。检查有没有缺字或方框。题库可被读取，请勿写入个人信息或保密试题。</p>
+  </div>
+ </div>
+ <div role="status" id="bankStatus"></div>
+ <div class="bankTools"><button id="bankClear">恢复内置单词</button><button id="bankApply" class="primary">应用并试玩 →</button></div>
+</dialog>

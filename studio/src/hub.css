@@ -45,3 +45,10 @@
 @media(max-width:540px){nav{height:auto;padding:10px;flex-wrap:wrap}nav .right{width:100%;justify-content:space-between;flex-wrap:wrap}nav .right button{padding:8px 6px}.hubColumns,.hubGrid,.hubHero{grid-template-columns:minmax(0,1fr);gap:10px}#hub #hubCover{display:none}#hub .hubHero h2{font-size:22px}.hubBody{padding:12px 4%}.hubTile{padding:14px}.hubBar{position:static}}
 
 #hub #clearClass{white-space:normal}
+
+#curate{padding:14px 16px;margin:12px 0 18px;border:1px solid #d8ceff;border-radius:14px;background:#f1edff}
+#curate summary{cursor:pointer;font-weight:650;color:#5133b8}
+#curate .hubActions{margin-top:14px}
+#hub .exhibitChoice{margin-top:12px;font-weight:500;font-size:13px;cursor:pointer}
+#hub input[type="checkbox"]{accent-color:var(--accent)}
+#hub .hubTile:has(input:checked){border-color:#9073f2;background:#f4f0ff}
