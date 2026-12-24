@@ -1,0 +1,21 @@
+<dialog id="profiles" aria-labelledby="profilesTitle">
+ <div class="row"><h2 id="profilesTitle">选择预览设备</h2><button class="plain close" aria-label="关闭">×</button></div>
+ <p class="tip">切换设备会保留游戏进度和草稿。本版仅在浏览器运行，可导出文件。</p>
+ <div class="options"></div>
+ <form id="customForm" hidden>
+  <label>设备名称<input id="customName" maxlength="16" placeholder="我的掌机" required></label>
+  <label>机身布局<select id="customShell"><option value="portrait">竖式机身</option><option value="wide">横式机身</option><option value="square">迷你机身</option></select></label>
+  <label>屏幕宽度（像素）<input id="customW" type="number" min="128" max="1024" value="320" required></label>
+  <label>屏幕高度（像素）<input id="customH" type="number" min="128" max="1024" value="240" required></label>
+  <p id="formError" hidden></p>
+  <div class="row"><button type="button" id="discardProfile" class="small">取消</button><button class="primary small">添加并切换</button></div>
+ </form>
+ <div class="row bottom"><span id="panelInfo" class="muted"></span><button id="removeProfile" class="plain" hidden>移除当前模拟设备</button></div>
+ <p class="tip">这里预览屏幕缩放和操作布局。游戏始终按 240 × 160 绘制，导出格式为 GBA。</p>
+</dialog>
+<dialog id="keyDialog" aria-labelledby="keyTitle">
+ <div class="row"><h2 id="keyTitle">键盘映射</h2><button class="plain close" aria-label="关闭">×</button></div>
+ <p id="keyInfo" class="tip"></p><div id="bindings"></div>
+ <div class="row"><button class="small" id="defaultKeys">恢复默认</button><button class="primary small" id="saveKeys">保存按键</button></div>
+ <p class="tip" id="keyHint">点击要修改的键，再按键盘上的字母、数字、方向键或空格。</p>
+</dialog>

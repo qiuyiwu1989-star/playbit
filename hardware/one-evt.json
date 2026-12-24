@@ -1,0 +1,19 @@
+{
+  "id":"playbit-one-evt-a",
+  "status":"proposal-only",
+  "module":"ESP32-S3-WROOM-1-N16R8",
+  "display":{"width":320,"height":240,"bus":"SPI","format":"RGB565","hz":40000000},
+  "gpio":{
+    "BAT_SENSE":1,"KEY_LOAD_N":2,"USB_PRESENT":4,
+    "CARD_DET_N":5,"CARD_SDA":6,"CARD_SCL":7,"CARD_PWR_EN":8,
+    "LCD_DC":9,"LCD_CS_N":10,"LCD_MOSI":11,"LCD_SCLK":12,"LCD_BL_PWM":13,"LCD_RST_N":14,
+    "CARD_BUS_EN":15,"AUDIO_BCLK":16,"AUDIO_WS":17,"AUDIO_DATA":18,
+    "USB_DM":19,"USB_DP":20,"MAKE_N":21,
+    "KEY_DATA":38,"KEY_CLK":39,"AMP_EN":40,"STATUS_LED":41,
+    "UART_TX_TEST":43,"UART_RX_TEST":44
+  },
+  "excluded":[0,3,35,36,37,45,46],
+  "spare":[42,47,48],
+  "card":{"contacts":["GND","CARD_3V3","SDA","SCL","DET_N","GND"],"hotplug":false,
+          "i2c7":{"eeprom":["0x50","0x51"],"light":"0x44"},"maxPayload":32768,"pageSize":256}
+}

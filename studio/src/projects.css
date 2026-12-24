@@ -1,0 +1,28 @@
+#projectName{border:1px solid transparent;border-radius:8px;background:transparent;padding:4px 6px;font:inherit;letter-spacing:inherit;min-width:0;width:100%;text-overflow:ellipsis;outline-color:var(--accent)}
+#projectName:is(:hover,:focus){background:#fff;border-color:var(--edge)}
+.project .left{min-width:0;gap:7px}.project h1{min-width:0;max-width:290px}
+.project .right{gap:7px}.project #saveState{white-space:nowrap}
+#saveProject{color:#6141cc;background:#f1eeff;border-color:#d9d0fc}
+#make{font-size:12px;padding:6px 10px;color:#934400;background:#fff0dc;border-color:#f4d2a9;font-weight:700}
+#make:hover{background:#ffe4bf}
+.pad button.up,.pad button.down{left:30%;width:40%;height:32%;top:0;right:auto}
+.pad button.down{top:68%}
+.pad button[data-key="16"]{right:0}
+.pad button[data-key="32"]{left:0}
+.pad button[data-key="16"],.pad button[data-key="32"]{width:33%;height:36%;top:32%}
+#makeHelp{text-align:center;color:var(--muted);font-size:12px;background:#faf9ff;padding:8px 5px;line-height:1.5;border-top:1px solid #f1eff9}
+.setting{margin:15px 0}
+#scoreHint{font-size:12px;color:#574385;background:#f5f2ff;padding:9px 11px;border-radius:8px}
+#rules .section{margin:16px 0 11px}
+#rules .bottom{margin-top:10px;padding-top:6px}
+.diff{font-size:12px;color:#63519a;margin-top:6px;line-height:1.55}
+.item b{overflow-wrap:anywhere}.history{max-height:405px}
+@media(max-height:780px){.setting{margin:10px 0}.editor{min-height:0}.stage{min-height:397px}.project{margin:12px 0}.keys{padding:9px 6px}}
+@media(max-width:1050px){.project #saveState,.project .badge{display:none}.keys{gap:8px}}
+@media(max-width:840px){.project{flex-wrap:wrap;gap:10px}.project .right{flex-wrap:wrap;gap:5px}.project .left{max-width:100%}.project .right button{padding:7px 8px}.project h1{flex:1}.keys{gap:8px}.project #save svg{display:none}}
+@media(max-width:600px){.top .tools #make{font-size:11px;padding:6px}.top{gap:3px}.tools{gap:3px}#pick{padding:7px;font-size:13px;max-width:48%}.keys{padding:8px 4px}#makeHelp{font-size:11px}}
+.project h1{width:var(--title-size,6em);transition:width .15s}
+.project h1:focus-within{width:12em}
+.editor[inert]{opacity:.63}
+#makeHelp.editing{color:#763a0a;background:#fff3de}
+#scoreHint{font-size:12px;padding:9px 8px}
