@@ -1,0 +1,35 @@
+#include <assert.h>
+#include <stdio.h>
+#define PREVIEW
+#include "../src/bridge.c"
+static void hit(int key){tick(key,key);tick(0,0);}
+static void walk(int n){for(int i=0;i<n;i++)tick(RIGHT,0);}
+static void wait_frames(int n){for(int i=0;i<n;i++)tick(0,0);}
+int main(void){
+ static const u8 defaults[125]={PB_DEFAULTS};
+ for(int i=0;i<125;i++)config[i]=defaults[i];
+ begin();hit(A);assert(game.phase==WAITING);
+ illuminate(40);tick(0,0);assert(game.phase==OPEN);
+ illuminate(45);wait_frames(30);assert(game.phase==OPEN);
+ tick(0,0);assert(game.phase==WAITING);
+ walk(24);assert(game.phase==FALLING&&game.lives==2);
+ wait_frames(40);assert(game.phase==WAITING);
+ hit(B);walk(126);assert(game.crossed==1&&game.phase==WAITING);
+ for(int island=1;island<3;island++){
+  hit(B);walk(64);hit(B);walk(62);
+ }
+ assert(game.phase==WON&&game.crossed==3&&mode==OVER);
+ hit(A);hit(START);hit(A);hit(UP);hit(LEFT);hit(A);
+ assert(mode==PLAY&&config[124]==2);
+ config[4]=LIGHT;reset();illuminate(35);tick(0,0);assert(game.phase==WAITING);
+ hit(UP);assert(game.phase==OPEN);hit(B);assert(game.light==100);
+ config[4]=WORD;config[124]=5;reset();
+ hit(answerKey==A?B:A);assert(game.lives==2&&game.phase==FALLING);wait_frames(40);
+ for(int i=0;i<5;i++){
+  assert(other>=0&&other<5&&other!=game.crossed);
+  hit(answerKey);assert(game.phase==OPEN);walk(126);
+ }
+ assert(game.crossed==5&&game.phase==WON);
+ config[0]=1;reset();walk(100);assert(game.phase==LOST&&mode==OVER);
+ puts("Bridge: light boundary, grace, respawn, MAKE, words, win and loss passed.");
+}

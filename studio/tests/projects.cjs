@@ -22,7 +22,7 @@ const url=require('node:url').pathToFileURL(path.resolve(__dirname,'../GameBox.h
  try{
   const p=await fresh();
   assert.equal((await read(p)).tests[0].expectedScore,30);
-  assert.equal(await p.evaluate(()=>builtins.length),3);
+  assert.equal(await p.evaluate(()=>builtins.length),4);
   await p.evaluate(()=>{
    localStorage.setItem('sc2activeDevice','"old-removed-profile"');
    const old=cfg.slice(0,124);old[0]=4;old[6]=1;old[123]=6;

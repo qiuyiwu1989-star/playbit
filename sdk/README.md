@@ -1,0 +1,52 @@
+# PlayBit SDK 0.4
+
+这是两个内置模板的本地开发工具，适合在课前生成一批不同规则的示例。Node.js 20 或更新版本即可运行。源码仓库需要先[完成构建](../CONTRIBUTING.md)，离线体验包解压后可直接在根目录运行。
+
+## 用一份课程工程生成三个玩法
+
+在空的输出目录中开始。以下命令在当前目录新增文件，同名文件会被保留。
+
+```sh
+node sdk/cli.cjs new bridge shade.json
+node sdk/cli.cjs set shade.json sun.json trigger=1 threshold=55
+node sdk/cli.cjs set shade.json words.json trigger=2 goal=5
+node sdk/cli.cjs check shade.json sun.json words.json
+node sdk/cli.cjs build sun.json sun.gba
+node sdk/cli.cjs card sun.json sun.pbc
+node sdk/cli.cjs extract sun.pbc recovered.json
+```
+
+`new` 支持 star、bridge 和 quiz。用 `set` 改动规则会生成一个子版本，重算内容指纹和验证用例。保留源文件即可比较两个版本。两个人从同一版分头修改时，请分别保存工程，当前没有自动合并功能。
+
+## 参数表
+
+| 模板 | 字段 | 范围 | 含义 |
+| --- | --- | --- | --- |
+| 两者 | lives | 1 至 5 | 初始生命 |
+| starcatch@2 | moveSpeed | 60 至 150，步长 5 | 飞船速度百分比 |
+| starcatch@2 | meteorPercent | 0 至 50，步长 5 | 陨石出现百分比 |
+| starcatch@2 | dropInterval | 18 至 60 | 初始掉落间隔帧数 |
+| starcatch@2 | fallSpeed | 60 至 160，步长 5 | 下落速度百分比 |
+| starcatch@2 | comboThreshold | 2 至 5 | 开始翻倍的连击数 |
+| bridge@1 | speed16 | 16 至 40，步长 2 | 每帧移动量，16 表示 1 像素 |
+| bridge@1 | threshold | 10 至 90，步长 5 | 光线阈值，单位为百分比 |
+| bridge@1 | graceFrames | 0 至 90，步长 5 | 光线超出条件后桥保留的帧数 |
+| bridge@1 | trigger | 0、1、2 | 遮光、见光、答题 |
+| bridge@1 | goal | 1 至 5 | 过桥次数 |
+
+## 带到 PixelOne
+
+建议先用临时文件夹模拟。下面的命令只会新增 GBA 文件，写完重新读取并核对内容。
+
+```sh
+mkdir -p test-card/roms/gba
+node sdk/cli.cjs sd shade.json test-card
+```
+
+换用读卡器时，先备份 microSD 并确认目标根目录。工具要求卡上已有 roms/gba 目录，遇到重名会停止。工程文件请另存。GBA 中只保留运行参数和图案，Studio 可以从完全匹配本次构建的 GBA 新建副本，无法恢复原项目身份或掌机内临时修改。
+
+## 代码接口
+
+[playbit.js](playbit.js) 由 Studio 和命令行共用，负责工程解析、参数范围、规则测试和可执行模板打包。工程内不加载脚本。内容指纹只用于区分版本。
+
+[bridge.h](bridge.h) 是独立的 C 规则示例。用 bridge_start 初始化，按每秒 60 次传入移动方向、标准化光线和答题结果，读取阶段、位置、生命与通过次数。设备驱动应先完成传感器校准与按键处理。参考 [bridge.c](../studio/src/bridge.c) 和[无界面测试](../studio/tests/bridge.c)。新增完整游戏目前仍需注册模板、绑定界面和重新构建工作室。

@@ -91,15 +91,17 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 @media(max-width:840px){.grid{display:flex;flex-direction:column}.preview,.editor{width:100%}.editor{min-height:0}.brand{font-size:20px}#device,.project .muted,footer span:last-child{display:none}body:not(.focus) .stage{height:clamp(390px,65vh,550px);min-height:0;flex:none} body:not(.focus) .console{width:min(85%,calc((clamp(390px,65vh,550px) - 70px)*.64));transform:translateY(8px)}.keys{padding:12px;font-size:12px}nav button,.project button{padding:8px;font-size:12px}.badge{display:none}.project h1{font-size:17px}.project{margin:16px 0}.brand svg{width:30px;height:30px}.brand{gap:5px}nav,.right{gap:5px}.cover{width:36px;height:36px}.top{padding:8px 14px}}
 @@DEVICE_CSS@@
 @@PROJECT_CSS@@
+@@LIBRARY_CSS@@
 </style>
 <body>
 <header><nav><div class="left"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#6a4ade"/><path fill="white" d="M9 9h18v3h3v15h-6v-3H12v3H6V12h3z"/><path fill="#6747dc" d="M12 13h3v3h3v3h-3v3h-3v-3H9v-3h3zm12 1h3v3h-3zm-4 4h3v3h-3z"/></svg><div>Play<span>Bit</span></div></div><div class="divider"></div><span class="sub">Studio</span></div>
-<div class="right"><span id="device">本地预览</span><button id="export" data-i="download">导出 GBA</button></div></nav></header>
+<div class="right"><span id="device">本地预览</span><button id="libraryOpen">游戏库</button><button id="share">带走作品</button><button id="export" data-i="download">导出 GBA</button></div></nav></header>
 @@DEVICE_HTML@@
+@@LIBRARY_HTML@@
 <main>
 <div class="project row"><div class="left"><div class="cover"><svg viewBox="0 0 42 42"><path fill="#aff" d="M5 9h3v3H5zm27 4h3v3h-3zM8 28h3v3H8z"/><path fill="#ff9b55" d="M16 25h10v7h-3v5h-4v-5h-3z"/><path fill="white" d="M19 5h4v4h3v9h4v4h3v5H9v-5h3v-4h4V9h3z"/><path fill="#32befc" d="M18 13h6v7h-6z"/><path fill="#ff557a" d="M9 22h6v5H9zm18 0h6v5h-6z"/></svg></div><h1><input id="projectName" value="星际接球员" maxlength="20" title="点击修改作品名称" aria-label="作品名称"></h1><span class="badge">GBA</span><span id="saveState" class="muted"></span></div>
-<div class="right"><input type="file" accept=".json,application/json" hidden id="fileInput">
-<button class="small" id="createProject">新建</button><button class="small" id="openProject">打开工程</button>
+<div class="right"><input type="file" accept=".json,.pbc,.gba,application/json" hidden id="fileInput">
+<button class="small" id="createProject">新建</button><button class="small" id="openProject" title="打开工程、虚拟作品卡或本版 GBA">打开工程</button>
 <button class="small" id="saveProject" data-i="save">保存工程</button><button class="small" id="save">保存版本</button></div></div>
 <div class="grid">
 <section class="preview panel">
@@ -118,22 +120,31 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 <i class="round x cap" aria-hidden="true"></i><i class="round y cap" aria-hidden="true"></i>
 <button class="round a cap" data-key="1" title="开始 · Z">A</button><button class="round b cap" data-key="2" title="加速 · X">B</button>
 <i class="select cap small-key" aria-hidden="true"><small>SE</small></i><button class="start cap small-key" data-key="8" aria-label="START" title="开始或暂停 · 空格"><small>ST</small></button>
-<div class="speaker"><i></i><i></i><i></i></div>
+<button id="oneMake">MAKE</button><div class="speaker"><i></i><i></i><i></i></div>
 </div></div>
-<div class="keys"><span><kbd>←</kbd><kbd>→</kbd> 移动</span><span><kbd>Z</kbd> 开始</span><span><kbd>X</kbd> 加速</span><span><kbd>空格</kbd> 暂停</span><span><kbd>↑</kbd><kbd>↓</kbd> 选项</span><button id="keyEdit" class="small">改键</button></div>
+<div class="keys"><span><kbd>←</kbd><kbd>→</kbd> 移动</span><span><kbd>Z</kbd> <em>开始</em></span><span><kbd>X</kbd> <em>加速</em></span><span><kbd>空格</kbd> 暂停</span><span><kbd>↑</kbd><kbd>↓</kbd> <em>选项</em></span><button id="keyEdit" class="small">改键</button></div>
 <div id="makeHelp"></div>
 </section>
 <aside class="panel editor">
-<div class="tabbar"><button data-tab="rules" class="active" data-i="sliders">玩法</button><button data-tab="art" data-i="brush">画面</button><button data-tab="versions" data-i="history">版本</button></div>
-<section id="rules"><div class="section">难度预设</div><div class="presets"><button>轻松</button><button>标准</button><button>挑战</button></div>
-<div id="sliders"></div><div id="scoreHint"></div><div class="row bottom"><span class="muted" id="modified">标准玩法</span><button id="reset" class="plain" data-i="reset">还原玩法</button></div></section>
+<div class="tabbar"><button data-tab="rules" class="active" data-i="sliders">玩法</button><button data-tab="art" data-i="brush">画面</button><button data-tab="lesson" data-i="info">实验</button><button data-tab="versions" data-i="history">版本</button></div>
+<section id="rules"><div id="presetTitle" class="section">难度预设</div><div class="presets"><button>轻松</button><button>标准</button><button>挑战</button></div>
+<div id="lightLab" hidden>
+ <label for="light" class="row">模拟光线 <output id="reading"></output></label>
+ <input type="range" min="0" max="100" step="5" id="light">
+ <div class="row"><button id="dark">遮光</button><span id="lightState"></span><button id="bright">照亮</button></div>
+</div><div id="sliders"></div><div id="scoreHint"></div><div class="row bottom"><span class="muted" id="modified">标准玩法</span><button id="reset" class="plain" data-i="reset">还原玩法</button></div></section>
 <section id="art" hidden><div class="section">星空配色</div><div class="swatches"><button><i style="background:linear-gradient(#0b103d,#924492)"></i>星云紫</button><button><i style="background:linear-gradient(#0a2444,#218b89)"></i>极光青</button><button><i style="background:linear-gradient(#421c54,#d95764)"></i>日落橙</button></div>
-<div class="row section">飞船像素画板<button class="plain" id="undo">撤销</button><button class="plain" id="stock">原版飞船</button></div>
-<canvas width="390" height="270" id="board"></canvas><div class="palette"></div><p class="tip">拖动画笔改造飞船。选橡皮擦清除像素，尾焰由游戏自动绘制。</p></section>
+<div class="row section"><span id="artName">飞船像素画板</span><button class="plain" id="undo">撤销</button><button class="plain" id="stock">原版飞船</button></div>
+<canvas width="390" height="270" id="board"></canvas><div class="palette"></div><p class="tip" id="artTip">拖动画笔改造飞船。选橡皮擦清除像素，尾焰由游戏自动绘制。</p></section>
+<section id="lesson" hidden>
+ <h3 id="lessonTopic"></h3><p id="lessonRule"></p><strong id="question"></strong>
+ <div id="answers" class="presets"></div><div id="answerResult" aria-live="polite"></div>
+ <button class="small" id="goRules">回到玩法改规则 →</button>
+</section>
 <section id="versions" hidden><div class="section row">本机版本<span class="muted" id="count"></span></div><div class="history"></div><p class="tip">载入会保留当前草稿。用「保存工程」把可编辑的作品带到另一台电脑。</p></section>
 </aside>
 </div>
-<footer><span data-i="info" id="help">调整玩法或配色会重新开局，绘制飞船即时生效。</span><span id="filename"></span></footer>
+<footer><span data-i="info" id="help">调整玩法或配色会重新开局，绘制角色即时生效。</span><span id="filename"></span></footer>
 </main><div id="toast" hidden role="status"></div>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
@@ -153,27 +164,29 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 all('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)));
 const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const rom=bytes('@@ROM@@'),wasm=bytes('@@WASM@@'),offset=@@OFFSET@@;
-const presets=[[5,105,10,48,75],[3,100,25,36,100],[2,110,40,25,135]];
-const defaults=[...presets[1],0,0,...('0000001000000'+'0000011100000'+'0000112110000'+'0001123211000'+'0011133311100'+'0511144411150'+'5511111111155'+'5512222222155'+'0004400044000').split('').map(Number),5];
-const fields=[['初始生命',1,5,1,' 颗'],['飞船速度',60,150,5,'%'],['陨石比例',0,50,5,'%'],['掉落间隔',18,60,1,' 帧'],['下落速度',60,160,5,'%'],['连击翻倍',2,5,1,' 颗']];
+@@SDK_JS@@
+const {templates,STAR,BRIDGE,indices,presets,fields,defaults,fingerprint,scoreTests,encode,ensure,validateConfig,parseProject,filenameFor,buildRom}=createPlayBit({
+ 'starcatch@2':{rom,wasm,offset},
+ 'bridge@1':{rom:bytes('@@BRIDGE_ROM@@'),wasm:bytes('@@BRIDGE_WASM@@'),offset:@@BRIDGE_OFFSET@@}
+});
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('sc2'+k))||f}catch{return f}};
 const write=(k,v)=>{try{localStorage.setItem('sc2'+k,JSON.stringify(v));return true}catch{return false}};
 let cfg=read('draft',defaults.slice()),versions=read('versions',[]),undo=[],pen=5,tipTimer;
-function filename(){
- let h=2166136261;
- for(let x of cfg)h=Math.imul(h^x,16777619);
- return 'M'+(h&0xffffff).toString(16).padStart(6,'0').toUpperCase()+'.gba';
-}
+function filename(){return filenameFor(current(),cfg)}
 function notify(msg,sticky=false){
  clearTimeout(tipTimer);$('#toast').textContent=msg;$('#toast').hidden=false;
  if(!sticky)tipTimer=setTimeout(()=>$('#toast').hidden=true,3700);
 }
 function tab(k){
  if(k==='versions')historyList();
+ if(k==='lesson')lesson();
  for(const el of all('[data-tab]')){const on=k===el.dataset.tab;el.classList.toggle('active',on);$('#'+el.dataset.tab).hidden=!on}
 }
 for(const el of all('[data-tab]'))el.onclick=()=>tab(el.dataset.tab);
 let core,params,video,lastState=-1,held=0,tap=0,anchor=0;
+@@PLAYCARD_JS@@
+@@LIBRARY_JS@@
+@@LESSON_JS@@
 @@DEVICE_JS@@
 function advance(keys){
  const before=lastState,addr=core.frame(keys);
@@ -181,9 +194,10 @@ function advance(keys){
   cfg=Array.from(params);refresh();notify('MAKE 已应用到草稿，可保存工程');
  }
  if(!video)video=new ImageData(new Uint8ClampedArray(core.memory.buffer,addr,240*160*4),240,160);
- ctx.putImageData(video,0,0);drawDisplay();
+ ctx.putImageData(video,0,0);drawDisplay();liveLight();
  if(lastState!==core.state()){
   lastState=core.state();$('#state').textContent=['按 '+keyName(bindings()[2])+' 或 A 开始','游戏中','已暂停','本局结束','修改玩法'][lastState];updateHelp();
+  if(lastState===3&&isBridge()&&core.phase()===3)$('#state').textContent='过桥成功';
  }
 }
 function updateHelp(){
@@ -217,15 +231,11 @@ function keyStyle(){
 }
 function input(k,v){if(v){activeKeys.set(k,v);tap|=v}else activeKeys.delete(k);keyStyle()}
 function loop(t){
- if($('#profiles').open||$('#keyDialog').open){anchor=t;requestAnimationFrame(loop);return}
+ if($('dialog[open]')){anchor=t;requestAnimationFrame(loop);return}
  if(!anchor)anchor=t;
  let delta=Math.min(t-anchor,80);
  while(delta>=16.67){advance(held|tap);tap=0;delta-=16.67}
  anchor=t-delta;requestAnimationFrame(loop)
-}
-function boot(){
- core=new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports;
- params=new Uint8Array(core.memory.buffer,core.settings(),125);reset();requestAnimationFrame(loop);
 }
 $('#restart').onclick=()=>reset(true);
 function focusScreen(on){
@@ -237,7 +247,7 @@ $('#focus').onclick=()=>focusScreen(!document.body.classList.contains('focus'));
 $('#screen').onclick=()=>{if(lastState!==4)tap|=8};
 
 document.addEventListener('keydown',e=>{
- if($('#profiles').open||e.target.id==='projectName')return;
+ if($('#profiles').open||$('#library').open||$('#exchange').open||e.target.id==='projectName')return;
  if($('#keyDialog').open)return handleMapping(e);
  if(e.code==='Escape'&&lastState===4){$('#make').click();return}
  if(e.code==='Escape')focusScreen(false);
@@ -265,22 +275,30 @@ function refresh(restart=false){
  const saved=write('draft',cfg)&&write('meta',meta);
  if(document.activeElement!==$('#projectName'))$('#projectName').value=meta.title;
  $('.project h1').style.setProperty('--title-size',Math.max(4,meta.title.length+1)+'em');
- if(core)$('#scoreHint').textContent='从第 '+cfg[124]+' 颗起翻倍 · 连拿三颗得 '+scoreTests(cfg[124])[0].expectedScore+' 分';
+ if(core)describe();
+ if(!$('#lesson').hidden)lesson();
  if(!$('#versions').hidden)historyList();
  $('#saveState').textContent=saved?'草稿已保存':'临时草稿';
  $('#filename').textContent=filename()+'  ·  32 KB';
- fields.forEach(([name,min,max,step,unit],i)=>{
+ current().fields.forEach(([name,min,max,step,unit],i)=>{
   let input=$('#p'+i);input.value=cfg[indices[i]];input.style.setProperty('--fill',(cfg[indices[i]]-min)*100/(max-min)+'%');
   input.previousElementSibling.querySelector('output').textContent=cfg[indices[i]]+unit;
  });
- const matches=cfg[124]===5?presets.findIndex(a=>a.every((x,i)=>x===cfg[i])):-1;
- $('#modified').textContent=matches<0?'自定义玩法':['轻松玩法','标准玩法','挑战玩法'][matches];
- all('.presets button').forEach((b,i)=>b.classList.toggle('selected',i===matches));
+ const matches=isBridge()?cfg[4]:cfg[124]===5?presets.findIndex(a=>a.every((x,i)=>x===cfg[i])):-1;
+ $('#modified').textContent=isBridge()?triggerNames[cfg[4]]+'搭桥':matches<0?'自定义玩法':['轻松玩法','标准玩法','挑战玩法'][matches];
+ all('#rules .presets button').forEach((b,i)=>b.classList.toggle('selected',i===matches));
  all('.swatches button').forEach((b,i)=>b.classList.toggle('selected',i===cfg[5]));
  paint();
 }
-all('.presets button').forEach((b,i)=>b.onclick=()=>{cfg.splice(0,5,...presets[i]);cfg[124]=5;refresh(true)});
-$('#reset').onclick=()=>$('.presets button:nth-child(2)').click();
+all('#rules .presets button').forEach((b,i)=>b.onclick=()=>{
+ if(isBridge()){cfg[4]=i;updateKeys()}else{cfg.splice(0,5,...presets[i]);cfg[124]=5}
+ refresh(true);
+});
+$('#reset').onclick=()=>{
+ if(!isBridge())return $('#rules .presets button:nth-child(2)').click();
+ for(const i of indices)cfg[i]=current().defaults[i];
+ updateKeys();refresh(true);
+};
 all('.swatches button').forEach((b,i)=>b.onclick=()=>{cfg[5]=i;refresh(true)});
 const board=$('#board'),bc=board.getContext('2d');
 const inks=['transparent','#f8f8ff','#a0f8ff','#0898e0','#283078','#f83850','#f8c048','#7058d8'];
@@ -304,14 +322,11 @@ function draw(e){
 board.onpointerdown=e=>{remember();board.setPointerCapture(e.pointerId);draw(e)};
 board.onpointermove=e=>{if(board.hasPointerCapture(e.pointerId))draw(e)};
 $('#undo').onclick=()=>{if(undo.length){cfg.splice(6,118,...undo.pop());refresh()}};
-$('#stock').onclick=()=>{remember();cfg.splice(6,118,...defaults.slice(6,124));refresh()};
+$('#stock').onclick=()=>{remember();cfg.splice(6,118,...current().defaults.slice(6,124));refresh()};
 @@PROJECT_JS@@
 $('#export').onclick=()=>{
  if(lastState===4){notify('请先应用或取消修改');return}
- if(cfg[6]&&!cfg.slice(7,124).some(Boolean)){notify('飞船是空的，请画一艘飞船或恢复原版');return}
- const name=filename();
- const file=rom.slice();file.set(cfg,offset);
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ try{downloadBytes(filename(),buildRom(current(),cfg))}catch(e){notify(e.message)}
 };
-selectDevice(profile);boot();refresh();historyList();
+selectDevice(profile);initializeGames();refresh();historyList();
 </script></body></html>

@@ -15,13 +15,13 @@ let targetRect;
 function allProfiles(){return builtins.concat(customs)}
 function drawDisplay(){display.drawImage(source,...targetRect)}
 function syncUI(){
- for(const id of ['createProject','openProject','saveProject','save','export','restart'])$('#'+id).disabled=lastState===4;
+ for(const id of ['libraryOpen','share','createProject','openProject','saveProject','save','export','restart'])$('#'+id).disabled=lastState===4;
 }
 function selectDevice(p){
  profile=p;
  write('activeDevice',p.id);
  const shell=$('.console'),box=cabinets[p.shell];
- shell.dataset.shell=p.shell;
+ $('.stage').dataset.layout=p.shell;shell.dataset.shell=p.shell;shell.classList.toggle('one',p.id==='one');
  const panelRatio=p.width/p.height, w=Math.min(box.w,box.h/box.ratio*panelRatio), h=w*box.ratio/panelRatio;
  for(const [k,n] of Object.entries({pw:w,ph:h,px:(1-w)/2,py:box.y-h/2}))shell.style.setProperty('--'+k,(n*100)+'%');
  $('#pick span').textContent=p.name;
@@ -43,7 +43,7 @@ function listDevices(){
   b.dataset.profile=p.id;b.classList.toggle('selected',p===profile);
   b.setAttribute('aria-pressed',p===profile);
   b.innerHTML='<span class="thumb"><i></i></span><strong></strong><small></small><span class="tag"></span>';
-  b.querySelector('i').className=p.shell;
+  b.querySelector('i').className=p.shell+(p.id==='one'?' one':'');
   b.querySelector('strong').textContent=p.name;
   b.querySelector('small').textContent=p.width+' × '+p.height;
   const tag=b.querySelector('.tag');
@@ -101,6 +101,11 @@ function bindings(){
 }
 function updateKeys(){
  codes={Enter:8};
+ const word=isBridge()&&cfg[4]===2;
+ const captions=isBridge()?[word?'开始 / 选 A':'开始',word?'选 B':cfg[4]?'照亮':'遮光',word?'选项':'调光']:['开始','加速','选项'];
+ actions[2][0]=captions[0]+' · A';actions[3][0]=captions[1]+' · B';
+ actions[5][0]=captions[2]+' ↑';actions[6][0]=captions[2]+' ↓';
+ all('.keys em').forEach((el,i)=>el.textContent=captions[i]);
  const keys=bindings();
  activeKeys.clear();tap=0;keyStyle();
  actions.forEach(([label,bit],i)=>{
@@ -109,7 +114,7 @@ function updateKeys(){
   all('.keys kbd')[i].textContent=caption;
   $('[data-key="'+bit+'"]').title=label+' · '+caption;
  });
- updateHelp();
+ updateHelp();if(core)describe();
  if(lastState===0)$('#state').textContent='按 '+keyName(keys[2])+' 或 A 开始';
 }
 function showBindings(){

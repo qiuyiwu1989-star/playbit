@@ -1,7 +1,25 @@
-import base64,pathlib
-p=pathlib.Path('src')
-rom=(p/'template.gba').read_bytes()
-html=(p/'ui.html').read_text().replace('@@OFFSET@@',str(rom.index(b'GBXSC002')+8)).replace('@@ROM@@',base64.b64encode(rom).decode()).replace('@@WASM@@',base64.b64encode((p/'preview.wasm').read_bytes()).decode())
-for token,filename in [('PROJECT_JS','projects.js'),('PROJECT_CSS','projects.css'),('DEVICE_HTML','devices.html'),('DEVICE_CSS','devices.css'),('DEVICE_JS','devices.js'),('PROFILES','devices.json')]:
-    html=html.replace('@@'+token+'@@',(p/filename).read_text())
-pathlib.Path('GameBox.html').write_text(html)
+from base64 import b64encode
+from pathlib import Path
+
+src = Path('src')
+html = (src/'ui.html').read_text()
+for name, filename in [
+    ('SDK_JS','../../sdk/playbit.js'), ('LESSON_JS','lessons.js'), ('PROJECT_JS','projects.js'), ('PROJECT_CSS','projects.css'),
+    ('DEVICE_HTML','devices.html'), ('DEVICE_CSS','devices.css'),
+    ('DEVICE_JS','devices.js'), ('PROFILES','devices.json'),
+    ('LIBRARY_HTML','library.html'), ('LIBRARY_JS','library.js'),
+    ('LIBRARY_CSS','library.css'), ('PLAYCARD_JS','../../playcard/card.js')
+]:
+    html = html.replace('@@'+name+'@@', (src/filename).read_text())
+for prefix, template, preview, marker in [
+    ('', 'template', 'preview', b'GBXSC002'),
+    ('BRIDGE_', 'bridge', 'bridge', b'PBXBR001')
+]:
+    rom = (src/(template+'.gba')).read_bytes()
+    wasm = (src/(preview+'.wasm')).read_bytes()
+    for field, value in [('OFFSET', str(rom.index(marker)+8)),
+                         ('ROM', b64encode(rom).decode()),
+                         ('WASM', b64encode(wasm).decode())]:
+        html = html.replace('@@'+prefix+field+'@@',value)
+assert '@@' not in html
+Path('GameBox.html').write_text(html)

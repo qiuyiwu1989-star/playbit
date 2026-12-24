@@ -1,23 +1,34 @@
 # PlayBit · 创造机
 
-**自己画飞船，改一条游戏规则，把作品交给朋友。**
+**自己画角色，改一条游戏规则，把作品交给朋友。**
 
-PlayBit 是一套面向创客课堂和亲子共创的开源游戏工具。第一版提供离线游戏编辑器、原创像素游戏《星际接球员》和双区写卡实验。只用浏览器就可以体验。
+PlayBit 是一套面向创客课堂和亲子共创的开源游戏工具。0.4 版提供《星际接球员》和《消失的桥》两款原创游戏、课堂实验、虚拟作品卡和开发工具。只用浏览器就可以体验。
 
-[下载离线体验包](https://github.com/qiuyiwu1989-star/playbit/releases/latest/download/PlayBit-offline.zip) · [开发与贡献](CONTRIBUTING.md) · [创造卡格式](playcard/README.md) · [Apache-2.0](LICENSE)
+[下载离线体验包](https://github.com/qiuyiwu1989-star/playbit/releases/latest/download/PlayBit-offline.zip) · [15 分钟课堂](docs/lesson.md) · [SDK](sdk/README.md) · [开发与贡献](CONTRIBUTING.md) · [创造卡格式](playcard/README.md) · [Apache-2.0](LICENSE)
+
+![PlayBit ONE 模拟器与光线搭桥实验](docs/bridge.png)
+
+## 先玩一局 · 消失的桥
+
+1. 完整解压后，用电脑浏览器打开 `studio/GameBox.html`。在「游戏库」选择《消失的桥》，点设备名可切换到黑色横握的 **PlayBit ONE 原型**。
+2. 按 **Z** 开始，按 **X** 遮光，按住 **→** 走到旗帜。过桥后松开方向键。第二关起光线逐渐变化，途中可以再按 X。上下方向键可微调亮度。
+3. 在「玩法」切换为见光或单词，在「实验」里预测结果。单词模式用 Z 选 A、X 选 B，答对再走。游戏内 MAKE 可调整生命、速度和目标。
+4. 「带走作品」可下载虚拟卡。「打开工程」支持工程 JSON、虚拟卡和与本次构建匹配的 GBA。GBA 会重建为新的副本。保留完整版本信息请使用工程或虚拟卡。
+
+[遮光起点](examples/消失的桥.playbit.json) · [见光改编](examples/见光搭桥.playbit.json) · [单词桥](examples/单词桥.playbit.json)
 
 ![PlayBit Studio 中的星际接球员与可编辑的游戏规则](docs/studio.png)
 
-## 第一个挑战 · 三颗星值多少分？
+## 计分挑战 · 三颗星值多少分？
 
-1. 下载体验包，解压后在电脑浏览器打开 `studio/GameBox.html`。从源码运行请看[构建说明](CONTRIBUTING.md)。
+1. 下载体验包，解压后在电脑浏览器打开 `studio/GameBox.html`。在「游戏库」选《星际接球员》。从源码运行请看[构建说明](CONTRIBUTING.md)。
 2. 选「标准」，按 **Z** 出发。用 **← →** 移动，按住 **X** 加速，空格暂停。连续接到三颗星会得到 30 分。
 3. 点橙色 **MAKE**，按一次 **↑** 选中「连击翻倍」，再按两次 **←**，把 5 改成 3。按 **Z** 应用并重新开局。第三颗星现在值 20 分，三颗合计 40 分。
 4. 在「画面」里画一艘新飞船。点击标题给作品取名，点「保存工程」，把得到的 `.playbit.json` 发给朋友，对方点「打开工程」即可继续改。
 
 「保存版本」只保存在当前浏览器。清除浏览器存储前，请先保存工程文件。「导出 GBA」会生成 32 KiB 的自制游戏，供兼容的运行环境使用。游戏内 MAKE 改动只在当前运行期间生效。
 
-## 第二个挑战 · 写到一半断电会怎样？
+## 存储挑战 · 写到一半断电会怎样？
 
 打开 `playcard/双区写卡演示.html`，依次尝试断电、完整提交、最新区损坏。每一步都能下载读回的工程，再拿到 Studio 里验证。实验使用内存模型，不访问电脑的 USB 或存储卡。
 
@@ -27,15 +38,16 @@ PlayBit 是一套面向创客课堂和亲子共创的开源游戏工具。第一
 
 | 目录 | 已经可以做什么 |
 | --- | --- |
-| [studio](studio/) | 用同一份 C 游戏代码构建 WebAssembly 预览和 GBA 模板。支持像素编辑、规则修改、工程往返、键盘映射和三种设备布局 |
+| [studio](studio/) | 用同一份 C 游戏代码构建 WebAssembly 预览和 GBA 模板。支持像素编辑、规则修改、工程往返、键盘映射和四个预设设备 |
+| [sdk](sdk/) | 在命令行创建和校验工程，改规则，导出虚拟卡和 GBA，向挂载的 microSD 新增游戏 |
 | [playcard](playcard/) | 运行双区存储实验，测试写入中断、校验和旧版本回退 |
 | [hardware](hardware/) | 查看 PlayBit ONE 的候选引脚分配和验证方向 |
 
-当前发布的是浏览器版和软件实验。设备预览只模拟显示布局与按键。原生系统、USB 双向同步、实体光线卡和自研主板仍处在研发阶段。仓库不含商业游戏、厂商固件、设备备份或刷写工具。
+当前发布的是浏览器版和软件实验。设备预览模拟显示布局、按键和光线输入。原生系统、USB 双向同步、实体光线卡和自研主板仍处在研发阶段。仓库不含商业游戏、厂商固件、设备备份或刷写工具。
 
 ## English
 
-PlayBit is an offline game-making toolkit for maker classrooms. [Download the offline bundle](https://github.com/qiuyiwu1989-star/playbit/releases/latest/download/PlayBit-offline.zip), unzip it and open **studio/GameBox.html**. The interface is in Chinese. Press **Z** to start, use the arrow keys to move, hold **X** to boost and press **Space** to pause. Select **MAKE** to edit the rules. **playcard/双区写卡演示.html** simulates interrupted saves and recovery. No physical device is required.
+PlayBit is an offline game-making toolkit for maker classrooms. [Download the offline bundle](https://github.com/qiuyiwu1989-star/playbit/releases/latest/download/PlayBit-offline.zip), unzip it and open **studio/GameBox.html**. The interface is in Chinese. Select 游戏库 for the game library. In the bridge game, press Z to start, X to change the simulated light, and move right to reach the flag. In Star Catch, use the controls below. Press **Z** to start, use the arrow keys to move, hold **X** to boost and press **Space** to pause. Select **MAKE** to edit the rules. **playcard/双区写卡演示.html** simulates interrupted saves and recovery. No physical device is required.
 
 ## 许可
 

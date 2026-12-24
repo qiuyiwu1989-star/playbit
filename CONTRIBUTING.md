@@ -10,7 +10,7 @@
 bash check.sh
 ```
 
-测试覆盖游戏计分与 MAKE、存储损坏回退、字节中断与 GPIO 静态查重。也可单独执行 `node playcard/build.cjs` 生成离线写卡实验。实验页链接到本地 Studio，须先完成下面的完整构建才能跳转。
+测试覆盖游戏计分、过桥、单词选择与 MAKE、存储损坏回退、字节中断与 GPIO 静态查重。也可单独执行 `node playcard/build.cjs` 生成离线写卡实验。实验页链接到本地 Studio，须先完成下面的完整构建才能跳转。
 
 ## 构建离线工作室
 
@@ -20,7 +20,7 @@ bash check.sh
 bash build.sh
 ```
 
-生成的入口为 `studio/GameBox.html` 和 `playcard/双区写卡演示.html`。只改 Studio 前端时，可在首次构建后进入 studio 目录单独运行 `python3 bundle.py`。
+运行 `bash sdk/test.sh` 可在临时目录测试命令行工具。生成的入口为 `studio/GameBox.html` 和 `playcard/双区写卡演示.html`。只改 Studio 前端时，可在首次构建后进入 studio 目录单独运行 `python3 bundle.py`。
 
 ## 可选浏览器回归
 
@@ -36,7 +36,11 @@ bash check.sh --browser
 
 ## 代码位置
 
-- `studio/src/game.c` 和 `make.h` 负责游戏更新、绘制与改规则菜单。
-- `studio/src/projects.js` 负责工程格式和版本。修改参数布局时要同步修改旧工程升级逻辑、导出模板和测试。
+- `studio/src/game.c` 和 `bridge.c` 分别实现两个游戏，共用 `runtime.h`、`platform.h` 和 `make.h`。
+- `studio/src/projects.js` 处理编辑器历史版本，`sdk/playbit.js` 负责工程格式和校验。修改参数布局时要同步修改旧工程升级逻辑、导出模板和测试。
 - `studio/src/devices.json` 控制预览配置。新的设备布局请附窄屏与宽屏测试。
 - `playcard/card.js` 只处理字节和提交顺序。项目数据须另做语义校验。
+
+## 离线体验包
+
+在仓库根目录构建并完成回归后，运行 `python3 package.py`。脚本按文件清单重新生成 `PlayBit-offline.zip`，其中包含从示例工程构建的四个 GBA 文件。打包前如需保留同名的旧包，请先另存。

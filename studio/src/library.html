@@ -1,0 +1,17 @@
+<dialog id="library" aria-labelledby="libraryTitle">
+ <div class="row"><h2 id="libraryTitle">从游戏开始创作</h2><button class="plain close" aria-label="关闭">×</button></div>
+ <p class="tip">选一个起点，当前工程会自动留在「版本」里。</p>
+ <div class="games">
+  <button id="newStar"><canvas width="240" height="160"></canvas><strong>星际接球员</strong><span>练习变量和计分。连拿第三颗星时，能得到双倍分数吗？</span></button>
+  <button id="newBridge"><canvas width="240" height="160"></canvas><strong>消失的桥</strong><span>练习条件判断。遮光搭桥，试着反转规则，或改成答题过桥。</span></button>
+ </div>
+ <button class="small" id="newQuiz">直接挑战单词桥 →</button>
+</dialog>
+<dialog id="exchange" aria-labelledby="exchangeTitle">
+ <div class="row"><h2 id="exchangeTitle">带走作品</h2><button class="plain close" aria-label="关闭">×</button></div>
+ <p id="exchangeSummary"></p>
+ <div class="transfer"><div><b>虚拟作品卡</b><p>下载一张新卡，只包含这版工程。朋友可用「打开工程」读入 .pbc，继续改编。</p></div><button id="cardOut" class="primary">下载作品卡</button></div>
+ <div class="transfer"><div><b>PixelOne · microSD</b><p>把导出的 .gba 复制到卡上的 roms/gba 文件夹，保留原有文件。关机后装回卡，从 GBA 分类打开。</p></div><button id="romOut">导出 GBA</button></div>
+ <div class="transfer"><div><b>从文件取回</b><p>可载入工程、虚拟卡，或用本版生成的 GBA 重建作品副本。仅恢复导出时的规则和画面。</p></div><button id="readBack">选取文件</button></div>
+ <p class="tip">使用文件交换。这里不会写入 USB 设备或读取掌机上的临时 MAKE 修改。</p>
+</dialog>

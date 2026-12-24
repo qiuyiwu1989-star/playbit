@@ -1,5 +1,6 @@
 [
   {"id":"pixelone","name":"PixelOne 竖式","shell":"portrait","width":320,"height":240},
+  {"id":"one","name":"PlayBit ONE 原型","shell":"wide","width":320,"height":240},
   {"id":"wide","name":"横式掌机","shell":"wide","width":480,"height":320},
   {"id":"square","name":"方屏掌机","shell":"square","width":240,"height":240}
 ]
