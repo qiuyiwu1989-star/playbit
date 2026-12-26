@@ -13,3 +13,5 @@ int pb_selection(void);
 char pb_cell(int index);
 void pb_save(void);
 void pb_restore(void);
+void pb_export_level(unsigned char out[318]);
+void pb_import_level(const unsigned char data[318]);

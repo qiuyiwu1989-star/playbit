@@ -1,0 +1,61 @@
+#marketOpen{font-weight:650;color:#5536bd}
+#market{width:min(1200px,97vw);height:94vh;max-height:94vh;padding:0;background:#f6f6fb;overscroll-behavior:contain;overflow-anchor:none}
+#market [hidden]{display:none!important}#market *{min-width:0}
+#market .storeTop,#market .storeLine,#market .storeActions,#market .storeTabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#market .storeTop,#market .storeLine{justify-content:space-between}
+#market .storeTop{position:sticky;top:0;padding:16px 3.5%;background:white;z-index:2;border-bottom:1px solid var(--edge)}
+#market .storeTop .close{font-size:13px;font-weight:600}
+#market .storeHome{font-size:22px;font-weight:800;letter-spacing:-.8px;padding:0;background:none;border:none}
+#market .storeHome svg{width:34px;height:34px}
+#market .storeHome span{margin-left:6px;font-size:15px;color:#625c7c;letter-spacing:0;font-weight:600}
+#market .storeTabs button,#storeFilters button{border:none;background:transparent;color:#68647b;padding:9px 14px}
+#market .storeTabs [aria-pressed=true],#storeFilters [aria-pressed=true]{background:#ece7ff;color:#563ac8}
+#storeMain{padding:24px 3.5% 30px}
+#market h2,#market h3,#market p{margin:0;overflow-wrap:anywhere}
+#market h2{font-size:23px}#market h3{font-size:17px}
+#market p{color:#69667d;line-height:1.7;margin:10px 0 14px}
+#storeHero{position:relative;display:grid;grid-template-columns:1fr minmax(280px,39%);align-items:center;gap:20px;padding:32px 5%;background:radial-gradient(#e2d3ff18 1.1px,transparent 1.2px) 0 0/15px 15px,radial-gradient(ellipse at 88% 25%,#6850c4,transparent 66%),#211946;color:white;border-radius:20px;overflow:hidden;margin-bottom:24px}
+#market #heroName{font-size:clamp(30px,4vw,43px);margin:6px 0;letter-spacing:1px}
+#market #heroType{color:#73e6c9;font:bold 14px monospace;letter-spacing:2px}
+#market #heroDesc{color:#e9e2ff;margin:4px 0 21px;font-size:16px}
+#heroPlay{color:#372027;background:#ffac72;border:none;padding:12px 22px}
+#heroInfo{color:white;background:#ffffff14;border-color:#ffffff4a}
+#market canvas{width:100%;display:block;border-radius:11px;image-rendering:pixelated}
+#market .storeHand{background:#eeeafd;padding:3.5% 18%;position:relative;border-radius:16% / 32%;transform:rotate(-5deg);box-shadow:0 8px #afa4df,0 20px 32px #130e3c88,inset 0 -4px 1px #dfdaff}
+#market .storeHand canvas{outline:6px solid #312951}
+.storeHand i,.storeHand b{position:absolute;top:36%;width:12%;aspect-ratio:1;left:3%;background:#393159;clip-path:polygon(32% 0,68% 0,68% 32%,100% 32%,100% 68%,68% 68%,68% 100%,32% 100%,32% 68%,0 68%,0 32%,32% 32%)}
+.storeHand b{clip-path:none;left:84%;width:6.3%;border-radius:50%;background:#6742db;top:47%;box-shadow:0 3px #382972,1.45vw -.95vw #fc9159}
+#storeMain .storeLine{margin:4px 0 16px}
+#storeFilters{gap:4px!important;margin-bottom:14px}
+#storeGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.storeCard,.storePaper,.storeGuide,#reviewRows>div{background:white;border:1px solid #e3e0ed;border-radius:16px;padding:14px}
+#storeGrid .storeCard{display:flex;flex-direction:column}
+#storeGrid .storeCard>button{display:block;text-align:left;white-space:normal;padding:0;border:none;background:white}
+#storeGrid .storeCard h3{margin:12px 1px 4px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+#storeGrid .storeCard small{color:#5843af;background:#f0edff;font-size:12px;padding:3px 7px;border-radius:6px;flex:none}
+#storeGrid .storeCard p{font-size:13px;margin:4px 0 12px;flex:1}
+#storeGrid .storeCard .storeActions button{padding:7px 10px;font-size:13px;flex:1}
+#storeMain input:not([type=checkbox]),#storeMain select{font:inherit;color:inherit;border:1px solid #d9d7e5;border-radius:10px;padding:11px;background:white}
+#appSearch{width:min(280px,100%)}
+#market .storeFine{font-size:13px;margin:14px 0}
+#market .storeColumns{display:grid;grid-template-columns:2fr 3fr;align-items:start;gap:20px}
+#market .storePaper,#market .storeGuide,#reviewRows>div{padding:22px}
+#market .storeGuide,#reviewRows>div{margin-top:16px}
+#market summary{font-weight:600;cursor:pointer}
+#market pre{white-space:pre-wrap;word-break:break-word;background:#211c40;border-radius:10px;padding:15px;color:#b2f8e5;line-height:1.7;user-select:text;-webkit-user-select:text}
+#appForm label{display:block;font-weight:600;margin:0 0 18px;flex:1}
+#appForm .storeLine{gap:18px;margin:0}
+#appForm input:not([type=checkbox]),#appForm select{width:100%;margin-top:7px;font-weight:400}
+#appForm .storeConsent,#reviewRows label{line-height:1.7;font-size:13px;color:#554f6d}
+#reviewRows .storeActions{margin-top:12px}
+#marketPlayer{width:100%;height:calc(94vh - 186px);min-height:320px;display:block;border:none;border-radius:12px;background:#100f21}
+#storeStatus:not(:empty){background:#ffefdb;padding:12px;border-radius:9px;color:#783c03;margin-bottom:14px;overflow-wrap:anywhere}
+#storeGrid .storeEmpty{grid-column:1/-1;padding:44px 0;text-align:center}
+@media(max-width:1250px){nav #device{display:none}}
+@media(max-width:990px){#storeGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#market .storeTabs{width:100%;order:3;justify-content:center}}
+@media(max-width:740px){#storeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#market .storeColumns{grid-template-columns:1fr}#storeHero{grid-template-columns:1fr}#market .storeHand{display:none}#market .storeTabs button,#storeFilters button{font-size:13px;padding:8px}#market .storeTabs{gap:0}#market .storeHome span{display:none}#market .storeTop{position:static}#market .storeCard{padding:9px}#market .storeCard h3{font-size:15px}#market .storePaper{padding:14px}#market .storeActions button{white-space:normal}}
+@media(max-width:480px){#storeGrid{grid-template-columns:1fr}#market .storeCard{padding:16px}#storeHero{padding:21px}#market .storeTop{padding:12px}#market .storeTop .close{padding:8px}#market .storeTabs button{padding:7px}#storeMain{padding-top:12px}}
+#codeBox{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+#sourceRules{background:#211c40;color:#dcfbee;font:14px/1.65 ui-monospace,monospace;padding:18px;border:0;border-radius:12px;resize:vertical;min-height:320px;width:100%;tab-size:2}
+#market #codeLimits{font-size:13px}
+@media(max-width:760px){#codeBox{grid-template-columns:1fr}#market #sourceRules{min-height:250px}}

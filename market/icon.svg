@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="PlayBit">
+<rect width="96" height="96" rx="24" fill="#6246db"/>
+<path fill="#fff" d="M24 24H60V30H72V36H78V48H84V72H66V66H60V60H36V66H30V72H12V48H18V36H24Z"/>
+<path fill="#6246db" d="M30 36H36V42H42V48H36V54H30V48H24V42H30Z M54 48H60V54H54Z M63 39H69V45H63Z"/>
+<path fill="#ff9b59" d="M66 15H78V27H66Z"/>
+</svg>

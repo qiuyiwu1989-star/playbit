@@ -36,3 +36,10 @@ char pb_cell(int k){
  if((unsigned)k>=60)return '?';
  return k==location()?'@':".#SE*!+"[tiles[k]];
 }
+void pb_export_level(u8 out[318]){
+ for(int i=0;i<PB_SIZE;i++)out[i]=config[i];
+}
+void pb_import_level(const u8 data[318]){
+ for(int i=0;i<PB_SIZE;i++)saved[i]=data[i];
+ pb_restore();
+}

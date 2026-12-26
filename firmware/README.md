@@ -1,6 +1,6 @@
 # PlayBit OS · ESP32-S3 串口原型
 
-这个 ESP-IDF 工程验证《晶洞探险》的本地运行、输入、临时保存和像素输出。目标芯片为 ESP32-S3。游戏逻辑与 Studio 的 WebAssembly 和 GBA 目标共用 [maze.c](../studio/src/maze.c)，直接运行 C 程序。原生菜单目前只提供一个编译时内置的作品。
+这个 ESP-IDF 工程验证《晶洞探险》的本地运行、输入、双区保存和串口收发和像素输出。目标芯片为 ESP32-S3。游戏逻辑与 Studio 的 WebAssembly 和 GBA 目标共用 [maze.c](../studio/src/maze.c)，直接运行 C 程序。原生菜单目前只提供一个编译时内置的作品。
 
 ## 核对与构建
 
@@ -28,6 +28,6 @@ node sdk/cli.cjs native examples/晶洞探险.playbit.json my_level.h
 
 ## 串口操作与屏幕接口
 
-控制台配置为 USB Serial/JTAG，输出文字棋盘。Z 开始或确认，WASD 移动，P 暂停，暂停时按 Z 进入 MAKE，X 取消。H 回主页，Z 继续。V 暂存当前设置，主页按 R 载入。修改只在 RAM 中，重新启动恢复内置配置。
+控制台配置为 USB Serial/JTAG，输出文字棋盘。Z 开始或确认，WASD 移动，P 暂停，暂停时按 Z 进入 MAKE，X 取消。H 回主页，Z 继续。V 写入 NVS，主页按 R 重开最近的 RAM 副本。开机载入最新有效存档，无可用存档时回到内置样例。详见[串口收发原型](../docs/board.md)。
 
 `pb_tick` 接受逻辑按键掩码。`pb_scanline` 以 240 × 160、RGB565 本机字节序输出一行，不依赖显示屏型号。下一步需在独立测试板上确认 LCD 控制器、字节顺序、刷新时序、按键极性和电源再实现板级驱动。

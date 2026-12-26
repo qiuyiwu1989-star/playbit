@@ -9,7 +9,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent
 files = [
-    'LICENSE', 'NOTICE', 'studio/GameBox.html', 'docs/lesson.md', 'docs/blocks.md', 'docs/cavern.md',
+    'LICENSE', 'NOTICE', 'docs/market.md', 'docs/developer.html', 'docs/board.md',
+    'market/manifest.json','market/catalog.json','market/icon.svg','sdk/apps.js','sdk/market.cjs','sdk/board.js', 'studio/GameBox.html', 'docs/lesson.md', 'docs/blocks.md', 'docs/cavern.md',
     'playcard/双区写卡演示.html', 'playcard/三连星.playbit.json',
     'playcard/基线五连.playbit.json', 'playcard/card.js',
     'studio/src/preview.wasm', 'studio/src/template.gba',
@@ -43,7 +44,7 @@ def portal(pictures, studio):
     values = {
         'TITLE':'玩一局，改成你的游戏。' if studio else '选一个游戏，试试你的猜想。',
         'LEAD':'六节创作课，从改一个数字到做出同学能玩的新版。' if studio else '从三种玩法出发，发现一条规则能改变什么。',
-        'NAV':'<a href="playcard/双区写卡演示.html">虚拟卡实验</a><a href="web/index.html">作品展 →</a>' if studio else '<small>PLAYBIT / 作品展</small>',
+        'NAV':'<a href="studio/GameBox.html#market">应用市场</a><a href="studio/GameBox.html#dev">开发者中心</a><a href="docs/developer.html">开发规范</a><a href="playcard/双区写卡演示.html">虚拟卡实验</a><a href="web/index.html">作品展 →</a>' if studio else '<small>PLAYBIT / 作品展</small>',
         'ACTIONS':'<a href="studio/GameBox.html#lab">进入创作中心 →</a><a href="studio/GameBox.html">直接编辑</a>' if studio else '',
         'GAMES':''.join(games)
     }
@@ -52,9 +53,12 @@ def portal(pictures, studio):
     assert '@@' not in page
     return page
 
-intro = """PlayBit Studio 0.8.0 · 离线体验包
+intro = """PlayBit Studio 0.9.0 · 离线体验包
 
 先完整解压，用浏览器打开 index.html。无需网络、账号或开发环境。
+
+在「应用市场」搜索、试玩、安装到浏览器内的掌机 OS。通过「开发者中心」创建应用包，或在「审核台」导入 market/lab-cavern.app.playbit.json。审核、上架和安装仅保存在本机。
+开发规范请打开 docs/developer.html。SDK 可生成静态班级市场。独立板收发原型见 docs/board.md，勿在 PixelOne 上刷入。
 
 想自己出题可打开 examples/自然探秘桥.playbit.json，点「编辑题库」。详见 docs/quiz.md。
 进入「创作中心」选挑战课，在作品架请同桌试玩，再到「分享网页」导出 index.html。
@@ -84,6 +88,9 @@ games 下的自制游戏可用于兼容的 GBA 运行环境。使用读卡器前
 with TemporaryDirectory() as tmp, ZipFile(root/'PlayBit-offline.zip','w',ZIP_DEFLATED) as bundle:
     for name in files + examples[1:]:
         bundle.write(root/name, name)
+    demo = Path(tmp)/'lab-cavern.app.playbit.json'
+    run(['node','sdk/market.cjs','pack','examples/晶洞探险.playbit.json','market/manifest.json',str(demo)],cwd=root,check=True)
+    bundle.write(demo,'market/'+demo.name)
     pictures = {}
     for example in examples:
         name=Path(example).name.split('.')[0]

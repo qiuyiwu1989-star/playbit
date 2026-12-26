@@ -221,6 +221,6 @@ function buildRom(t,data){
  bytes.set(data,t.offset);return bytes;
 }
 for(const t of Object.values(templates))t.core=new WebAssembly.Instance(new WebAssembly.Module(t.wasm)).exports;
-return {bankSize,withBank,unpackBank,MAZE,mazePresets,inspectMap,playable,decodeBlocks,templates,STAR,BRIDGE,indices,presets,fields,defaults,fingerprint,scoreTests,encode,ensure,validateConfig,parseProject,filenameFor,buildRom};
+return {compileBlocks,bankSize,withBank,unpackBank,MAZE,mazePresets,inspectMap,playable,decodeBlocks,templates,STAR,BRIDGE,indices,presets,fields,defaults,fingerprint,scoreTests,encode,ensure,validateConfig,parseProject,filenameFor,buildRom};
 }
 if(typeof module!=='undefined')module.exports=createPlayBit;

@@ -1,0 +1,73 @@
+<dialog id="market" aria-labelledby="marketTitle">
+ <div class="storeTop">
+  <button class="storeHome" id="marketTitle">@@ICON_SVG@@PlayBit <span>应用市场</span></button>
+  <div class="storeTabs"><button data-view="discover">发现</button><button data-view="installed">已安装</button><button data-view="developer">开发者中心</button><button data-view="review">审核台</button></div>
+  <button class="close" aria-label="返回 Studio">进入 Studio →</button>
+ </div>
+ <div id="storeMain">
+  <div role="status" id="storeStatus"></div>
+  <section id="storeCatalog">
+   <div id="storeHero">
+    <div><small id="heroType"></small><h2 id="heroName"></h2><p id="heroDesc"></p><div class="storeActions"><button id="heroPlay">▶　开始试玩</button><button id="heroInfo">作品详情</button></div></div>
+    <div class="storeHand" aria-hidden="true"><i></i><canvas width="240" height="160"></canvas><b></b></div>
+   </div>
+   <div class="storeLine"><h2 id="storeHead"></h2><input id="appSearch" type="search" placeholder="搜索应用、玩法或编号" aria-label="搜索应用"></div>
+   <div class="storeActions" id="storeFilters"></div>
+   <div id="storeGrid"></div>
+   <p class="storeFine" id="storeHint"></p>
+  </section>
+  <section id="storeDev" hidden>
+   <div class="storeLine"><h2>开发者中心</h2><button id="readApp">导入应用包</button></div>
+   <p class="storeFine">从当前草稿创建数据包。下载后可交给另一台电脑审核。草稿、审核台与本机安装记录只在此浏览器保存。</p>
+   <div class="storeColumns">
+    <div class="storePaper">
+     <div class="storeLine"><h3 id="devName"></h3><button id="devEdit">编辑草稿 →</button></div>
+     <canvas width="240" height="160" id="devShot"></canvas>
+     <p id="devCapabilities"></p><p id="devCheck"></p>
+     <div class="storeActions"><button id="devPreview">试玩草稿</button><button id="devTest">运行检查</button></div>
+    </div>
+    <form id="appForm" class="storePaper">
+     <label>应用标识<input id="appSlug" placeholder="例如 moon-bridge" maxlength="32" required></label>
+     <div class="storeLine"><label>发布版本<input id="appVersion" type="number" min="1" max="9999" value="1" required></label><label>分类<select id="appCategory"></select></label></div>
+     <label>一句话介绍<input id="appSummary" placeholder="告诉同学怎样玩，有什么挑战" maxlength="90" required></label>
+     <label>改版说明<input id="appChanges" value="第一版" maxlength="90" required></label>
+     <label class="storeConsent"><input id="appRights" type="checkbox" required>我有权分享并允许课堂内改编，已检查标题、画面、题目和个人信息。</label>
+     <div class="storeActions"><button class="primary" type="submit">提交本机审核</button><button type="submit" id="packApp">下载应用包</button></div>
+    </form>
+   </div>
+   <details class="storeGuide" id="studioCode"><summary>规则代码实验室　/　JSON</summary>
+    <p>编辑当前模板的参数和事件。右侧的结果来自同一套游戏引擎。先在沙盒中测试，确认后再生成新工程。</p>
+    <div id="codeBox"><textarea id="sourceRules" spellcheck="false" aria-label="编辑规则 JSON"></textarea><div>
+     <div class="storeActions"><button id="runCode" class="primary">检查并运行</button><button id="sampleCode">插入事件示例</button><button id="resetCode">还原</button></div>
+     <pre id="resultCode" role="status"></pre>
+     <div class="storeActions"><button id="playCode" disabled>试玩结果</button><button id="applyCode" disabled>另存为新工程</button></div>
+     <p id="codeLimits"></p>
+    </div></div>
+   </details>
+   <details id="boardTools" class="storeGuide"><summary>独立测试板 · USB 收发</summary>
+    <p>仅用于运行 PlayBit OS 0.9 串口原型的独立 ESP32-S3 测试板。请勿选择 PixelOne 或其他串口。只传《晶洞探险》的关卡和配置。先取回旧版，再暂存核对，最后决定是否保存。</p>
+    <div class="storeActions"><button id="boardConnect">连接并取回</button><button id="boardRead">重新取回</button><button id="boardCopy">编辑取回副本</button><button id="boardDisconnect">断开</button></div>
+    <p id="boardMsg" role="status"></p>
+    <label><input id="boardAgree" type="checkbox">已确认独立测试板和工程，允许替换板上当前关卡</label>
+    <div class="storeActions"><button id="boardWrite">暂存当前晶洞</button><button id="boardCommit">保存到板上</button></div>
+   </details>
+   <details open class="storeGuide"><summary>开发指南与命令行</summary>
+    <p>① 在 Studio 选择模板，修改规则、画面或地图，保存工程。② 在上方检查，打包后试玩。③ 交给老师导入、检查关卡并上架。④ 改版沿用标识，提高整数版本号。审核退回后可修改再交。</p>
+    <p>应用只包含数据。模板提供 240 × 160 游戏画面、方向键、A、B 和暂停，最多 4 条积木。地图应有不踩尖刺的通路。自编题库有 3 至 5 题，目标数要等于题数。</p>
+    <pre>node sdk/market.cjs pack examples/晶洞探险.playbit.json market/manifest.json demo.app.playbit.json
+node sdk/market.cjs check demo.app.playbit.json
+node sdk/market.cjs site class-site demo.app.playbit.json</pre>
+    <p>完整接口与上架规范在离线包的 docs/market.md。打包不会传到超能同学。请只把已获授权的内容放入对外站点。</p>
+   </details>
+  </section>
+  <section id="storeReview" hidden>
+   <div class="storeLine"><h2>本机审核台</h2><button id="reviewImport">导入应用包</button></div>
+   <p class="storeFine">供教师在本机筛选作品。请逐关试玩，确认内容、署名、改编授权和适龄性。这里没有账号隔离。上架只影响当前浏览器，已下载的副本不会随下架删除。</p>
+   <div id="reviewRows"></div>
+  </section>
+  <section id="storeDetail" hidden><div class="storeLine"><button id="detailBack">← 返回</button><span id="detailTag"></span></div>
+   <div class="storeColumns"><canvas width="240" height="160" id="detailShot"></canvas><div class="storePaper"><h2 id="detailName"></h2><p id="detailDescription"></p><p id="detailControls"></p><p id="detailVersion"></p><div class="storeActions" id="detailActions"></div></div></div>
+  </section>
+  <section id="storeTrial" hidden><div class="storeLine"><button id="stopTrial">← 返回</button><h2 id="trialName"></h2></div><iframe id="marketPlayer" sandbox="allow-scripts" title="应用试玩"></iframe></section>
+ </div>
+</dialog>

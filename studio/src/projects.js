@@ -41,8 +41,12 @@ function replaceDraft(next){
  notify('已打开「'+meta.title+'」，原草稿已留在版本中');return true;
 }
 function importText(raw){
- try{replaceDraft(parseProject(raw))}
- catch(e){notify(e instanceof SyntaxError?'文件不是有效的 JSON，草稿未改变':e.message)}
+ try{
+  if(JSON.parse(raw)?.format==='playbit-app/1')return market.receive(raw);
+  if($('#market').open){market.note('这里仅接受 .app.playbit.json 应用包。请回 Studio 打开普通工程。');return}
+  replaceDraft(parseProject(raw))
+ }
+ catch(e){if($('#market').open)return market.note('请检查应用包格式');notify(e instanceof SyntaxError?'文件不是有效的 JSON，草稿未改变':e.message)}
 }
 function compare(other){
  const diff=[];
@@ -82,12 +86,13 @@ $('#fileInput').onchange=async e=>{
  if(!file)return;
  try{
   const card=/\.pbc$/i.test(file.name),gba=/\.gba$/i.test(file.name);
+  ensure(!$('#market').open||(!card&&!gba),'请导入应用包');
   ensure(card?file.size===131072:gba?file.size===32768:file.size<=65536,'文件长度不正确');
   if(card||gba){
    const data=new Uint8Array(await file.arrayBuffer());
    replaceDraft(card?openCard(data):recoverRom(data));
   }else importText(await file.text());
- }catch(e){notify(e.message||'无法读取工程文件')}
+ }catch(e){if($('#market').open)market.note(e.message);else notify(e.message||'无法读取工程文件')}
 };
 $('#saveProject').onclick=()=>{
  const project=makeProject(),text=JSON.stringify(project,null,2)+'\n';

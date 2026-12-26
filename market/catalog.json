@@ -1,0 +1,10 @@
+[
+ ["cavern","解谜","收齐四颗水晶，找到一条不踩尖刺的回家路。","晶洞探险","examples/晶洞探险.playbit.json"],
+ ["streak","动作","第三颗星开始翻倍。试着连续接住五颗。","三连星","playcard/三连星.playbit.json"],
+ ["nature","科学","从月球到蝴蝶，答对三道自然题，把桥连起来。","自然探秘桥","examples/自然探秘桥.playbit.json"],
+ ["courier","编程","搭桥会触发加速。看看两条积木怎样改变旅程。","疾风信使","examples/疾风信使.playbit.json"],
+ ["shadow","科学","按 B 遮光，趁桥还在时冲向对岸。","消失的桥","examples/消失的桥.playbit.json"],
+ ["sunbeam","科学","把触发条件反过来，找到见光才会出现的桥。","见光搭桥","examples/见光搭桥.playbit.json"],
+ ["words","语言","把汉字和英文配对，给小信使铺出一条路。","单词桥","examples/单词桥.playbit.json"],
+ ["turbo","编程","接星星也能写程序，观察两条规则的触发时机。","星光冲刺","examples/星光冲刺.playbit.json"]
+]

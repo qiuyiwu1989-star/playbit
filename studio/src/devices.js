@@ -15,7 +15,7 @@ let targetRect;
 function allProfiles(){return builtins.concat(customs)}
 function drawDisplay(){display.drawImage(source,...targetRect)}
 function syncUI(){
- for(const id of ['hubOpen','osOpen','libraryOpen','share','createProject','openProject','saveProject','save','export','restart'])$('#'+id).disabled=lastState===4;
+ for(const id of ['marketOpen','hubOpen','osOpen','libraryOpen','share','createProject','openProject','saveProject','save','export','restart'])$('#'+id).disabled=lastState===4;
 }
 function selectDevice(p){
  profile=p;

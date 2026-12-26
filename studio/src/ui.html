@@ -96,15 +96,17 @@ footer{color:#73738b;font-size:12px;padding:16px 2px}footer span{display:flex;ga
 @@CAVERN_CSS@@
 @@HUB_CSS@@
 @@BANK_CSS@@
+@@STORE_CSS@@
 </style>
 <body>
-<header><nav><div class="left"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#6a4ade"/><path fill="white" d="M9 9h18v3h3v15h-6v-3H12v3H6V12h3z"/><path fill="#6747dc" d="M12 13h3v3h3v3h-3v3h-3v-3H9v-3h3zm12 1h3v3h-3zm-4 4h3v3h-3z"/></svg><div>Play<span>Bit</span></div></div><div class="divider"></div><span class="sub">Studio</span></div>
-<div class="right"><span id="device">本地预览</span><button id="hubOpen" aria-haspopup="dialog">创作中心</button><button id="libraryOpen">游戏库</button><button id="share">带走作品</button><button id="export" data-i="download">导出 GBA</button></div></nav></header>
+<header><nav><div class="left"><div class="brand">@@ICON_SVG@@<div>Play<span>Bit</span></div></div><div class="divider"></div><span class="sub">Studio</span></div>
+<div class="right"><span id="device">本地预览</span><button id="marketOpen" aria-haspopup="dialog">应用市场</button><button id="hubOpen" aria-haspopup="dialog">创作中心</button><button id="libraryOpen">游戏库</button><button id="share">带走作品</button><button id="export" data-i="download">导出 GBA</button></div></nav></header>
 @@DEVICE_HTML@@
 @@LIBRARY_HTML@@
 @@OS_HTML@@
 @@HUB_HTML@@
 @@BANK_HTML@@
+@@STORE_HTML@@
 <main>
 <div class="project row"><div class="left"><div class="cover"><svg viewBox="0 0 42 42"><path fill="#aff" d="M5 9h3v3H5zm27 4h3v3h-3zM8 28h3v3H8z"/><path fill="#ff9b55" d="M16 25h10v7h-3v5h-4v-5h-3z"/><path fill="white" d="M19 5h4v4h3v9h4v4h3v5H9v-5h3v-4h4V9h3z"/><path fill="#32befc" d="M18 13h6v7h-6z"/><path fill="#ff557a" d="M9 22h6v5H9zm18 0h6v5h-6z"/></svg></div><h1><input id="projectName" value="星际接球员" maxlength="20" title="点击修改作品名称" aria-label="作品名称"></h1><span class="badge">GBA</span><span id="saveState" class="muted"></span></div>
 <div class="right"><input type="file" accept=".json,.pbc,.gba,application/json" hidden id="fileInput">
@@ -196,8 +198,9 @@ const sdk=createPlayBit({
  'bridge@1':{rom:bytes('@@BRIDGE_ROM@@'),wasm:bytes('@@BRIDGE_WASM@@'),offset:@@BRIDGE_OFFSET@@}
 });
 const {MAZE,mazePresets,inspectMap,playable,templates,STAR,BRIDGE,indices,presets,fields,defaults,fingerprint,scoreTests,encode,ensure,validateConfig,parseProject,filenameFor,buildRom}=sdk;
-const read=(k,f)=>{try{return JSON.parse(localStorage.getItem('sc2'+k))||f}catch{return f}};
-const write=(k,v)=>{try{localStorage.setItem('sc2'+k,JSON.stringify(v));return true}catch{return false}};
+const storagePrefix=/* PB_STORAGE */'sc2';
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(storagePrefix+k))||f}catch{return f}};
+const write=(k,v)=>{try{localStorage.setItem(storagePrefix+k,JSON.stringify(v));return true}catch{return false}};
 let cfg=read('draft',defaults.slice()),versions=read('versions',[]),undo=[],pen=5,tipTimer;
 function filename(){return filenameFor(current(),cfg)}
 function notify(msg,sticky=false){
@@ -282,7 +285,7 @@ $('#focus').onclick=()=>focusScreen(!document.body.classList.contains('focus'));
 $('#screen').onclick=()=>{if(lastState!==4)tap|=8};
 
 document.addEventListener('keydown',e=>{
- if($('#bank').open||$('#hub').open||$('#os').open||e.target.tagName==='SELECT')return;
+ if($('#market').open||$('#bank').open||$('#hub').open||$('#os').open||e.target.tagName==='SELECT')return;
  if($('#profiles').open||$('#library').open||$('#exchange').open||e.target.id==='projectName')return;
  if($('#keyDialog').open)return handleMapping(e);
  if(e.code==='Escape'&&lastState===4){$('#make').click();return}
@@ -372,4 +375,8 @@ const engineLicense=@@LICENSE@@;
 @@BANK_JS@@
 @@GALLERY_JS@@
 @@HUB_JS@@
+@@APPS_JS@@
+@@STORE_JS@@
+@@LINK_JS@@
+@@BOARD_JS@@
 </script></body></html>

@@ -17,6 +17,7 @@ const handheld=(()=>{
    seen.add(id);list.push({title,t,template,data:data.slice(),source,id});
   }
   add(meta.title,meta.template,cfg,'当前草稿');
+  for(const item of market.installed())add(item.meta.title,item.meta.template,item.cfg,'应用市场');
   for(const item of versions)add(item.meta?.title||item.name,item.meta?.template||STAR,item.cfg,'本机版本');
   for(const pin of pins)add(pin.title,pin.template,pin.data,'收藏副本');
   for(const [key,t] of Object.entries(templates))add(t.title,key,t.defaults,'内置游戏');
